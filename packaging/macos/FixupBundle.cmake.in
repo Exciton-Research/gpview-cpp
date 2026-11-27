@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+include(BundleUtilities)
+set(BU_CHMOD_BUNDLE_ITEMS ON)
+set(BU_COPY_FULL_FRAMEWORK_CONTENTS ON)
+fixup_bundle("$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/GPView.app" "" "@GPVIEW_BUNDLE_SEARCH_DIRS@")

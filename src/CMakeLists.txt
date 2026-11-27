@@ -22,14 +22,26 @@ if(GPVIEW_BUILD_DESKTOP)
   set(FLTK_SKIP_FORMS TRUE)
   set(FLTK_SKIP_IMAGES TRUE)
   set(FLTK_SKIP_OPENGL TRUE)
-  find_package(FLTK REQUIRED)
+  find_package(FLTK CONFIG QUIET)
+  if(TARGET fltk::fltk)
+    set(FLTK_LIBRARIES fltk::fltk)
+  elseif(TARGET fltk)
+    set(FLTK_LIBRARIES fltk)
+  else()
+    find_package(FLTK MODULE REQUIRED)
+  endif()
+
+  add_library(gpview_desktop_dependencies INTERFACE)
+  target_compile_definitions(gpview_desktop_dependencies INTERFACE GPVIEW_WITH_GUI=1)
+  target_include_directories(gpview_desktop_dependencies INTERFACE
+    "${CMAKE_CURRENT_SOURCE_DIR}/gui" "${CMAKE_CURRENT_SOURCE_DIR}/rendering"
+    ${FLTK_INCLUDE_DIR} ${FLTK_INCLUDE_DIRS})
+  target_link_libraries(gpview_desktop_dependencies INTERFACE
+    gpview_numerical_dependencies ${FLTK_LIBRARIES} ${VTK_LIBRARIES})
 
   add_executable(gpview ${GPVIEW_SHARED_SOURCES} ${GPVIEW_DESKTOP_SOURCES})
-  target_compile_definitions(gpview PRIVATE GPVIEW_WITH_GUI=1)
-  target_include_directories(gpview PRIVATE
-    gui rendering ${FLTK_INCLUDE_DIR} ${FLTK_INCLUDE_DIRS})
-  target_link_libraries(gpview PRIVATE
-    gpview_numerical_dependencies ${FLTK_LIBRARIES} ${VTK_LIBRARIES})
+  target_compile_definitions(gpview PRIVATE GPVIEW_VERSION="${PROJECT_VERSION}")
+  target_link_libraries(gpview PRIVATE gpview_desktop_dependencies)
   vtk_module_autoinit(TARGETS gpview MODULES ${VTK_LIBRARIES})
 
   if(WIN32)
@@ -37,7 +49,60 @@ if(GPVIEW_BUILD_DESKTOP)
     target_sources(gpview PRIVATE ../resources/windows/gpview.rc)
     target_include_directories(gpview PRIVATE ../resources/windows)
   endif()
-  install(TARGETS gpview RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  if(APPLE)
+    set_target_properties(gpview PROPERTIES
+      MACOSX_BUNDLE TRUE OUTPUT_NAME GPView
+      MACOSX_BUNDLE_INFO_PLIST "${PROJECT_SOURCE_DIR}/packaging/macos/Info.plist.in"
+      MACOSX_BUNDLE_BUNDLE_NAME GPView
+      MACOSX_BUNDLE_GUI_IDENTIFIER org.excitonresearch.gpview
+      MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+      MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+      INSTALL_RPATH "@executable_path/../Frameworks")
+    if(GPVIEW_MACOS_ICON)
+      target_sources(gpview PRIVATE "${GPVIEW_MACOS_ICON}")
+      set_source_files_properties("${GPVIEW_MACOS_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+      set_target_properties(gpview PROPERTIES MACOSX_BUNDLE_ICON_FILE GPView.icns)
+    endif()
+  elseif(UNIX)
+    set_target_properties(gpview PROPERTIES INSTALL_RPATH "$ORIGIN/../lib")
+    install(FILES ../packaging/linux/org.excitonresearch.gpview.desktop
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES ../packaging/icons/gpview.svg
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+    install(FILES ../packaging/icons/gpview.png
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps)
+    install(FILES ../packaging/linux/org.excitonresearch.gpview.metainfo.xml
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+  endif()
+  install(TARGETS gpview BUNDLE DESTINATION . RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+  if(APPLE AND GPVIEW_BUNDLE_DEPENDENCIES)
+    set(GPVIEW_BUNDLE_SEARCH_DIRS "")
+    foreach(dependency IN LISTS ARMADILLO_LIBRARIES FLTK_LIBRARIES VTK_LIBRARIES)
+      if(TARGET "${dependency}")
+        foreach(configuration IN ITEMS "" _RELEASE _RELWITHDEBINFO _DEBUG _NONE)
+          get_target_property(location "${dependency}" "IMPORTED_LOCATION${configuration}")
+          if(location AND IS_ABSOLUTE "${location}")
+            get_filename_component(directory "${location}" DIRECTORY)
+            list(APPEND GPVIEW_BUNDLE_SEARCH_DIRS "${directory}")
+          endif()
+        endforeach()
+      elseif(IS_ABSOLUTE "${dependency}")
+        get_filename_component(directory "${dependency}" DIRECTORY)
+        list(APPEND GPVIEW_BUNDLE_SEARCH_DIRS "${directory}")
+      endif()
+    endforeach()
+    list(REMOVE_DUPLICATES GPVIEW_BUNDLE_SEARCH_DIRS)
+    configure_file(../packaging/macos/FixupBundle.cmake.in
+      "${CMAKE_CURRENT_BINARY_DIR}/FixupBundle.cmake" @ONLY)
+    install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/FixupBundle.cmake")
+  endif()
+  if(APPLE)
+    install(FILES ../LICENSE ../NOTICE
+      DESTINATION GPView.app/Contents/Resources/licenses/gpview)
+  else()
+    install(FILES ../LICENSE ../NOTICE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/gpview)
+  endif()
 endif()
 
 if(GPVIEW_BUILD_DYNAMICS)

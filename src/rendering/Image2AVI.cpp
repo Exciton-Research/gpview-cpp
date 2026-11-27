@@ -5,6 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 ******************************************************************************/
 #ifdef GPVIEW_WITH_GUI
 #include "Image2AVI.h"
+#include <vtkNew.h>
+#include <vtkSmartPointer.h>
+#include <stdexcept>
 
 using namespace std;
 /*****************************************************************************
@@ -23,58 +26,43 @@ convert
 ******************************************************************************/
 void image2avi::img2avi1(vector<string> imgfile, string avifile, string imgtype, int rate, int qual)
 {
-//#ifdef _WIN32
-//	vtkAVIWriter* myaviw = vtkAVIWriter::New();
-//#endif
-	vtkOggTheoraWriter* myaviw = vtkOggTheoraWriter::New();
-	vtkPNGReader* mypngreader = vtkPNGReader::New();
-	if (imgtype == "jpg")
-	{
-		mypngreader->Delete();
-		vtkJPEGReader* mypngreader = vtkJPEGReader::New();
-	}
-	if (imgtype == "bmp")
-	{
-		mypngreader->Delete();
-		vtkBMPReader* mypngreader = vtkBMPReader::New();
-	}
-	if (imgtype == "tif")
-	{
-		mypngreader->Delete();
-		vtkTIFFReader* mypngreader = vtkTIFFReader::New();
-	}
-	if (imgtype == "pnm")
-	{
-		mypngreader->Delete();
-		vtkPNMReader* mypngreader = vtkPNMReader::New();
-	}
-	vtkImageViewer2* myview = vtkImageViewer2::New();
-	vtkWindowToImageFilter* mywintoimg1 = vtkWindowToImageFilter::New();
+    if (imgfile.empty() || rate <= 0 || qual < 0 || qual > 2)
+        throw std::runtime_error("Select images, a positive frame rate, and a valid quality.");
+    vtkSmartPointer<vtkImageReader2> reader;
+    if (imgtype == "png") reader = vtkSmartPointer<vtkPNGReader>::New();
+    else if (imgtype == "jpg") reader = vtkSmartPointer<vtkJPEGReader>::New();
+    else if (imgtype == "bmp") reader = vtkSmartPointer<vtkBMPReader>::New();
+    else if (imgtype == "tif") reader = vtkSmartPointer<vtkTIFFReader>::New();
+    else if (imgtype == "pnm") reader = vtkSmartPointer<vtkPNMReader>::New();
+    else throw std::runtime_error("Unsupported image format: " + imgtype);
 
-	mywintoimg1->SetInput(myview->GetRenderWindow());
-	myaviw->SetFileName(avifile.c_str());
-	myaviw->SetInputConnection(mywintoimg1->GetOutputPort());
-	
-	myaviw->SetRate(rate);
-	myaviw->SetQuality(qual);
-	
-	myaviw->Start();
-	for (int i = 0; i <= imgfile.size() - 1; i++)
-	{
-		cout << imgfile.at(i) << endl;
-		mypngreader->SetFileName(imgfile.at(i).c_str());
-		mypngreader->Modified();
-		myview->SetInputConnection(mypngreader->GetOutputPort());
-		myview->Render();
-		mywintoimg1->Modified();
-		myaviw->Write();
-	}
-	cout << "Finished!" << endl;
-	myaviw->End();
-	mypngreader->Delete();
-	myaviw->Delete();
-	mywintoimg1->Delete();
-	myview->Delete();
+    // Encode the image pixels directly; no extra render window or deleted reader.
+    vtkNew<vtkOggTheoraWriter> writer;
+    writer->SetFileName(avifile.c_str());
+    writer->SetInputConnection(reader->GetOutputPort());
+    writer->SetRate(rate);
+    writer->SetQuality(qual);
+    int width = 0, height = 0;
+    for (size_t i = 0; i < imgfile.size(); ++i) {
+        if (!reader->CanReadFile(imgfile[i].c_str()))
+            throw std::runtime_error("Cannot read image: " + imgfile[i]);
+        reader->SetFileName(imgfile[i].c_str());
+        reader->Update();
+        const int* dimensions = reader->GetOutput()->GetDimensions();
+        if (i == 0) {
+            width = dimensions[0];
+            height = dimensions[1];
+            writer->Start();
+        } else if (width != dimensions[0] || height != dimensions[1]) {
+            writer->End();
+            throw std::runtime_error("All movie frames must have the same dimensions.");
+        }
+        writer->Write();
+        if (writer->GetErrorCode() != 0) {
+            writer->End();
+            throw std::runtime_error("Unable to encode movie: " + avifile);
+        }
+    }
+    writer->End();
 }
-
 #endif

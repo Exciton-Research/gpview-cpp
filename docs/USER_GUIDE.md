@@ -26,7 +26,7 @@ The numerical implementations and their existing conventions are preserved. Supp
 
 The **Graphics** menu includes density of states and oscillator-strength spectra, transition matrix contours and color maps, and views of nonadiabatic dynamics results. The rendering code is in `src/rendering/ChartPlot.*` and `ContourPlot.*`.
 
-PNG screenshot actions and movie-export code are present. Screenshots use VTK's current image capture API. Movie code uses VTK's Ogg Theora writer even where historical labels say AVI; movie export and playback remain outside the verified build checks.
+Save screenshots with **File → Save Single Screenshot**. **Graphics → Images to Movie** encodes equally sized image frames to an Ogg Theora `.ogv` movie. PNG and JPEG encoding are checked by the local regression test. The reader also accepts BMP, TIFF, and PNM; those formats and external player compatibility have not been verified. The bundled `examples/` files demonstrate molecule and signed cube viewing.
 
 ## Linux dynamics workflows
 

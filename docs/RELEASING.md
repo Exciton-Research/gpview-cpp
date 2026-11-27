@@ -1,30 +1,67 @@
-# GPView release preparation
+# Building GPView releases
 
-The source is organized and the Linux builds and startup checks pass. This source snapshot is licensed under Apache-2.0 and includes build instructions and local checks. A packaged binary release still needs broader workflow coverage and dependency notices.
+Release packaging runs locally. The source repository does not contain a GitHub Actions workflow. Keep numerical implementations unchanged when adjusting packaging or desktop integration.
 
-## Repository contents
+## Linux
 
-- [x] Group desktop startup, controls, rendering, and Linux dynamics sources.
-- [x] Keep generated build output out of Git.
-- [x] Replace old installer instructions and private email contacts with current repository documentation.
-- [x] Preserve author credits and the scientific citation, and apply Apache-2.0 source notices.
-- [x] Add a source map, build notes, contribution guide, and citation metadata.
-- [x] Build separate desktop and dynamics executables with discovered dependencies.
-- [x] Verify desktop startup, molecule rendering, event processing, and PNG capture on Linux.
-- [x] Add local cube regression and input validation checks.
+Build on Ubuntu 22.04 x86-64 to keep the glibc baseline at 2.35. The supplied builder pins the linuxdeploy download by SHA-256. A changed upstream download fails verification rather than silently replacing the tool.
 
-## Before publication
+Commit the source before creating a release. From the repository root, with Docker available:
 
-- [x] Apply Apache-2.0 consistently to the project license, source headers, and citation metadata. See [licensing](LICENSING.md).
-- [ ] Review the matplot attribution in `src/rendering/ContourPlot.h` and identify any incorporated code and applicable terms.
-- [ ] Review the exact files and history to be published. `.local/` is an ignored local archive and must stay outside release archives as well as Git commits.
-- [x] Document this as a source snapshot with a verified Linux toolchain and remaining runtime coverage limits.
+```sh
+docker build -t gpview-linux-builder packaging/linux
+mkdir -p dist
+docker run --rm -v "$PWD:/src:ro" -v "$PWD/dist:/out" gpview-linux-builder
+```
 
-## Before a supported binary release
+The same recipe can run in an isolated Ubuntu 22.04 root filesystem without Docker. With the dependencies in `packaging/linux/Dockerfile` installed and the linuxdeploy AppImage extracted:
 
-- [x] Restore the desktop build with documented dependency versions.
-- [ ] Verify each advertised platform and capture the configure, compile, and startup results.
-- [ ] Test molecular input, cube display, plots, screenshots, and movie export.
-- [ ] Run the established scientific validation cases on each dependency and platform configuration before distributing binary packages.
-- [x] Add automated build checks and a scalar cube regression check using the verified configuration.
-- [ ] Provide installation instructions for the resulting packages, including runtime data discovery.
+```sh
+python3 tools/package-linux.py --linuxdeploy /path/to/squashfs-root/usr/bin/linuxdeploy
+```
+
+The script builds and runs CTest, installs into a temporary AppDir, collects runtime libraries and their Ubuntu copyright/license texts, verifies runtime paths and glibc requirements, and creates:
+
+- `GPView-1.2.0-linux-x86_64.AppImage`
+- `GPView-1.2.0-linux-x86_64.tar.gz`
+- `GPView-1.2.0-linux-x86_64.build-info.json`
+- `SHA256SUMS`
+
+The manifest records the source commit, compiler, packaging tool hash, library hashes, and dependency package/source versions. Packages refuse uncommitted source by default; `--allow-dirty` is only for local development. Neither `.git/` nor the ignored `.local/` archive is copied into binary packages.
+
+Run the installed-package check in a clean Ubuntu desktop environment with `python3`, `xvfb`, and `xauth`, but without VTK, FLTK, or Armadillo installed:
+
+```sh
+python3 tools/verify-linux-package.py dist --output-dir /tmp/gpview-package-check
+```
+
+It checks checksums, launch after relocation into a path containing spaces, XYZ and cube rendering, PNG capture, useful failure exits, and AppImage startup/rendering using extraction mode without FUSE. It writes logs, screenshots, and a JSON result. All 12 package checks pass in clean Ubuntu 22.04 and 24.04 environments; the PNG/JPEG-to-Ogg regression also passes. The package includes a matching set of vendor-neutral GLVND libraries, with GPU-specific drivers supplied by the host. This does not replace the established scientific reference suite or exercise every legacy reader and GUI workflow.
+
+## macOS
+
+**Status: packaging prepared; native compilation and runtime verification are pending.** Linux cannot produce a tested native Mac application. Use a Mac of the intended architecture and a graphical login session. Install the [build dependencies](BUILDING.md#native-macos-source-build-not-yet-verified), then make a local development DMG:
+
+```sh
+python3 tools/package-macos.py --unsigned --arch arm64
+```
+
+Use `--arch x86_64` on an Intel Mac with Intel dependencies. The script creates the icon and app bundle, collects non-system libraries using CMake BundleUtilities, checks dependency paths and architectures, records the minimum macOS version required by the bundled binaries, signs the bundle locally, runs the render smoke check, and creates an explicitly labeled `-unsigned.dmg`. This development artifact is not a public signed release.
+
+For public distribution, collect copyright and license texts for every runtime dependency into a directory, including transitive libraries copied from Homebrew. Then use a Developer ID Application identity and an existing `notarytool` keychain profile:
+
+```sh
+python3 tools/package-macos.py --arch arm64 \
+  --identity 'Developer ID Application: Your Name (TEAMID)' \
+  --notary-profile GPView \
+  --dependency-notices /path/to/dependency-notices
+```
+
+The script signs nested code before the app, verifies signatures, signs the DMG, submits it to Apple, staples the notarization ticket, verifies the image, and writes its SHA-256 checksum. Credentials stay in the Mac keychain. Signing and notarization follow [Apple's distribution instructions](https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac/); library collection uses [CMake BundleUtilities](https://cmake.org/cmake/help/latest/module/BundleUtilities.html).
+
+Before publishing either architecture, test the copied app on a second Mac without Homebrew installed: Finder launch, document opening, molecule/cube rendering, screenshots, plots, trajectory controls, and movie export. Run the established scientific reference cases before claiming numerical validation of a new platform or dependency configuration.
+
+## Publishing
+
+Upload binary artifacts, their manifests, and checksums as GitHub release assets. Keep binaries out of Git source history. Include the verified runtime platforms and remaining limitations in release notes. Tag the exact source revision used by the packages; do not move the historical `v1.2.0-rc.1` tag.
+
+GPView uses Apache-2.0; bundled libraries keep their own terms and notices. Original author credits and the existing matplot acknowledgment remain in `NOTICE`. No matplot library is linked or vendored. See [licensing](LICENSING.md).

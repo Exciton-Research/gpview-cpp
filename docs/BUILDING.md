@@ -1,18 +1,18 @@
 # Building GPView
 
-The desktop and optional dynamics programs build as separate CMake targets. The Linux build, automated checks, and desktop startup with software rendering have been verified. Windows and macOS have not been verified in this restoration.
+The desktop and optional dynamics programs build as separate CMake targets. The Linux build, automated checks, and desktop startup with software rendering have been verified. Windows and macOS have not been verified in this restoration. For ready-to-run Linux packages, see [installation](INSTALLING.md).
 
 ## Verified Linux toolchain
 
-| Component | Verified version |
-| --- | --- |
-| Operating system | Ubuntu 26.04 |
-| GCC | 15.2.0 |
-| CMake | 4.4.5 |
-| VTK | 9.5.2 |
-| FLTK | 1.3.11 |
-| Armadillo | 15.2.1 |
-| GSL | 2.8 |
+| Component | Portable Linux build | Development build |
+| --- | --- | --- |
+| Operating system | Ubuntu 22.04 | Ubuntu 26.04 |
+| GCC | 11.4.0 | 15.2.0 |
+| CMake | 3.22.1 | 4.4.5 |
+| VTK | 9.1.0 | 9.5.2 |
+| FLTK | 1.3.8 | 1.3.11 |
+| Armadillo | 10.8.2 | 15.2.1 |
+| GSL (dynamics only) | 2.7.1 | 2.8 |
 
 CMake 3.16 or later and C++17 are required. The desktop target requests VTK 9 or later, including chemistry, rendering, chart, and Ogg Theora modules. Exact support for other dependency versions is subject to their build and runtime checks.
 
@@ -34,7 +34,7 @@ ctest --test-dir build --output-on-failure
 ./build/src/gpview
 ```
 
-The desktop program opens the FLTK controls and a separate VTK rendering window. It requires a graphical display and a working OpenGL driver. `./build/src/gpview --help` prints usage without opening a window.
+The desktop program opens the FLTK controls and a separate VTK rendering window. `gpview FILE` or `gpview --open FILE` opens an input at startup; `--screenshot image.png` captures it and exits. It requires a graphical display and a working OpenGL driver. `./build/src/gpview --help` prints usage without opening a window.
 
 For dependencies installed outside standard locations, pass `-DCMAKE_PREFIX_PATH=/path/to/dependency/prefix` or the appropriate package directory, such as `-DVTK_DIR=/path/to/vtk/cmake/package`, at configure time. Use a fresh build directory instead of the old generated project files.
 
@@ -73,7 +73,7 @@ Executables install under `bin/`, and dynamics tables under `share/gpview/dynami
 
 ## Verification
 
-The combined build registers five CTest checks: scalar cube regression, desktop usage, workflow parameter validation, dynamics usage, and invalid dynamics invocation. The cube check exercises scaling, squaring, addition, subtraction, geometry, and grid orientation using fixed synthetic values. The numerical calculation implementations are preserved.
+The combined build registers seven CTest checks: scalar cube regression, desktop usage and version, PNG/JPEG movie export, workflow parameter validation, dynamics usage, and invalid dynamics invocation. The cube check exercises scaling, squaring, addition, subtraction, geometry, and grid orientation using fixed synthetic values. The numerical calculation implementations are preserved.
 
 The desktop smoke command initializes the controls, renders a synthetic water molecule, pumps both event queues, optionally writes a PNG, and exits:
 
@@ -87,4 +87,19 @@ For a machine without a graphical session, install `xvfb` and `xauth`, then run:
 xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./build/src/gpview --smoke-test /tmp/gpview-render.png
 ```
 
-The build restoration includes the VTK 9 module migration, replacement of removed rendering APIs, Linux GUI enablement, and explicit target dependencies. The checks do not cover every scientific input format, GUI action, trajectory workflow, or movie export. Existing numerical compiler warnings are retained rather than changing calculation behavior.
+The build restoration includes the VTK 9 module migration, replacement of removed rendering APIs, Linux GUI enablement, and explicit target dependencies. The checks do not cover every scientific input format, GUI action, trajectory workflow, or movie format. Movie checks cover PNG/JPEG frame encoding to Ogg Theora and rejection of empty frame lists. Existing numerical compiler warnings are retained rather than changing calculation behavior.
+
+## Native macOS source build (not yet verified)
+
+Install Xcode Command Line Tools and native Homebrew dependencies on the target architecture:
+
+```sh
+xcode-select --install
+brew install cmake vtk fltk armadillo
+cmake -S . -B build-macos -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix)"
+cmake --build build-macos --parallel 2
+ctest --test-dir build-macos --output-on-failure
+open build-macos/src/GPView.app
+```
+
+This developer bundle uses Homebrew libraries. Use the [macOS release script](RELEASING.md#macos) to collect runtime dependencies into a distributable bundle. Build separately for Apple Silicon and Intel, with matching dependency architectures. A native Mac and a graphical login session are needed for verification.

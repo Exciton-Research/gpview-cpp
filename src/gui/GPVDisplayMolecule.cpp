@@ -37,6 +37,7 @@ int select_mol = 200000000;
 int md_mol_num = 0;
 float animation_speed = 0.005;
 char* myfilename;
+namespace { string current_molecule_filename; }
 string my_mol_log_filename;
 char* dispmolavifilename;
 int natoms = 0;
@@ -68,74 +69,73 @@ int dispmolbond = 0;
 /*****************************************************************************
 Callback: Browse a file (Choose a file)
 ******************************************************************************/
+bool open_molecule_file(const string& path, string& error)
+{
+    ifstream input(path);
+    if (!input || input.peek() == ifstream::traits_type::eof()) {
+        error = "Cannot open an empty or unreadable file: " + path;
+        return false;
+    }
+    const string::size_type dot = path.find_last_of('.');
+    const string extension = dot == string::npos ? "" : path.substr(dot);
+    const vector<string> supported = {".gjf", ".com", ".fchk", ".fch", ".wfx",
+        ".gamin", ".inp", ".gukin", ".mop", ".mopcrt", ".mp", ".nw", ".qcin",
+        ".log", ".out", ".xyz", ".pdb", ".cub", ".cube"};
+    if (find(supported.begin(), supported.end(), extension) == supported.end()) {
+        error = "Unsupported molecular file extension: " + extension;
+        return false;
+    }
+    try {
+        mydisplay->enable_off_axes_widget();
+        delete mydisplay;
+        Fl::remove_timeout(animation_timeout_xyz_cb);
+        Fl::remove_timeout(animation_timeout_screenshot_save_cb);
+        Fl::remove_timeout(display_contourplot_timeout_screenshot_save_cb);
+        mydisplay = new DisplayMolecule(gpvrenwin);
+        mydisplay->reset();
+        // File chooser storage ends with the dialog; the document owns this path.
+        current_molecule_filename = path;
+        myfilename = current_molecule_filename.data();
+        myfltkgui->setting_reset();
+        myfltkgui->setting_molslider_xyz_animation(999, 1);
+        load_molecule_func();
+        return true;
+    } catch (const std::exception& failure) {
+        error = "Unable to load " + path + ": " + failure.what();
+        return false;
+    }
+}
+
 void load_molecule_open_cb(Fl_Widget*, void*)
 {
-	mydisplay->enable_off_axes_widget();
-	delete mydisplay;
-	Fl::remove_timeout(animation_timeout_xyz_cb);
-	Fl::remove_timeout(animation_timeout_screenshot_save_cb);
-	Fl::remove_timeout(display_contourplot_timeout_screenshot_save_cb);
-	mydisplay = new DisplayMolecule(gpvrenwin);
-	mydisplay->reset();
-	myfilename = NULL;
-	//fltk
-	Fl_Native_File_Chooser*  myfilechooser = new Fl_Native_File_Chooser(0);
-	myfilechooser->type(Fl_Native_File_Chooser::BROWSE_FILE);
-	myfilechooser->title("Open a file");
-	myfilechooser->directory(".");
-	myfilechooser->show();
-	if (myfilechooser->count() == 0)
-	{
-		myfltkgui->setting_activate_groups(999);
-		return;
-	}
-	myfilename = (char*)myfilechooser->filename();
-	cout << "read " << myfilename << endl;
-	// fltk reset
-	myfltkgui->setting_reset();
-	myfltkgui->setting_molslider_xyz_animation(999, 1);
-	// vtk
-	load_molecule_func();
-
-	delete myfilechooser;
+    Fl_Native_File_Chooser chooser;
+    chooser.type(Fl_Native_File_Chooser::BROWSE_FILE);
+    chooser.title("Open a molecular file");
+    chooser.directory(".");
+    if (chooser.show() != 0 || chooser.count() == 0)
+        return;
+    string error;
+    if (!open_molecule_file(chooser.filename(), error))
+        fl_alert("%s", error.c_str());
 }
 /*****************************************************************************
 Callback: Save the screenshot
 ******************************************************************************/
 void screenshot_save_cb(Fl_Widget*, void*)
 {
-	Fl_Native_File_Chooser* mychooser = new Fl_Native_File_Chooser();
-	mychooser->type(Fl_Native_File_Chooser::BROWSE_SAVE_FILE);
-	mychooser->title("Save ScreenShot");
-	mychooser->directory(".");
-	mychooser->preset_file("Untitled.png");
-	mychooser->filter("*.png");
-	mychooser->show();
-	// check if select cancel
-	if (mychooser->count() == 0) return;
-	myfilename = (char*)mychooser->filename();
-	if (!fl_filename_match(myfilename, "*.png"))
-	{
-		string tmpstr = (string)myfilename;
-		tmpstr.append(".png");
-		char * tmpchar = new char[tmpstr.size() + 1];
-		strcpy(tmpchar, tmpstr.c_str());
-		myfilename = tmpchar;
-	}
-	// create a new file or replace a current one.
-	int tmplb = 1;
-	ifstream in_data;
-	in_data.open(myfilename);
-	if (in_data.is_open())
-	{
-		tmplb = 0;
-		if (fl_ask("Do you want to replace it?")) tmplb = 1;
-	}
-	in_data.close();
-	if (tmplb == 1)
-	{
-		mydisplay->window2image(myfilename); // Write .png
-	}
+    Fl_Native_File_Chooser chooser;
+    chooser.type(Fl_Native_File_Chooser::BROWSE_SAVE_FILE);
+    chooser.title("Save screenshot");
+    chooser.directory(".");
+    chooser.preset_file("GPView.png");
+    chooser.filter("PNG image\t*.png");
+    chooser.options(Fl_Native_File_Chooser::SAVEAS_CONFIRM);
+    if (chooser.show() != 0 || chooser.count() == 0)
+        return;
+    string filename = chooser.filename();
+    if (filename.size() < 4 || filename.substr(filename.size() - 4) != ".png")
+        filename += ".png";
+    mydisplay->window2image(filename.data());
 }
 /*****************************************************************************
 Function: Read .gjf .log .xyz or pdb file. Display the molecules in VTK.
@@ -898,45 +898,26 @@ void video_write_bond_order(Fl_Widget*mywid, void*data)
 /*****************************************************************************
 Callback: write the avi video (Not complete and disabled)
 ******************************************************************************/
-void video_write_xyz_cb(Fl_Widget*mywid, void*data)
+void video_write_xyz_cb(Fl_Widget*, void*)
 {
-	Fl::remove_timeout(animation_timeout_xyz_cb);
-	Fl::remove_timeout(animation_timeout_screenshot_save_cb);
-	Fl::remove_timeout(display_contourplot_timeout_screenshot_save_cb);
+    Fl::remove_timeout(animation_timeout_xyz_cb);
+    Fl::remove_timeout(animation_timeout_screenshot_save_cb);
+    Fl::remove_timeout(display_contourplot_timeout_screenshot_save_cb);
 
-	Fl_Native_File_Chooser* mychooser = new Fl_Native_File_Chooser();
-	mychooser->type(Fl_Native_File_Chooser::BROWSE_SAVE_FILE);
-	mychooser->title("Save ScreenShot");
-	mychooser->directory(".");
-	mychooser->preset_file("Untitled.avi");
-	mychooser->filter("*.avi");
-	mychooser->show();
-	// check if select cancel
-	if (mychooser->count() == 0) return;
-	myfilename = (char*)mychooser->filename();
-	if (!fl_filename_match(myfilename, "*.avi"))
-	{
-		string tmpstr = (string)myfilename;
-		tmpstr.append(".avi");
-		char * tmpchar = new char[tmpstr.size() + 1];
-		strcpy(tmpchar, tmpstr.c_str());
-		myfilename = tmpchar;
-	}
-	// create a new file or replace a current one.
-	int tmplb = 1;
-	ifstream in_data;
-	in_data.open(myfilename);
-	if (in_data.is_open())
-	{
-		tmplb = 0;
-		if (fl_ask("Do you want to replace it?")) tmplb = 1;
-	}
-	in_data.close();
-	if (tmplb == 1)
-	{
-		myfltkgui->setting_xyz_video_widget(dispmolframerate, dispmolquality, dispmolbond);
-		mydisplay->video_win2avi(natoms, atn, xx, yy, zz, (string)myfilename, dispmolframerate, dispmolquality, dispmolbond);
-	}
+    Fl_Native_File_Chooser chooser;
+    chooser.type(Fl_Native_File_Chooser::BROWSE_SAVE_FILE);
+    chooser.title("Save Ogg Theora movie");
+    chooser.preset_file("GPView.ogv");
+    chooser.filter("Ogg Theora movie\t*.ogv");
+    chooser.options(Fl_Native_File_Chooser::SAVEAS_CONFIRM);
+    if (chooser.show() != 0 || chooser.count() == 0)
+        return;
+    string filename = chooser.filename();
+    if (filename.size() < 4 || filename.substr(filename.size() - 4) != ".ogv")
+        filename += ".ogv";
+    myfltkgui->setting_xyz_video_widget(dispmolframerate, dispmolquality, dispmolbond);
+    mydisplay->video_win2avi(natoms, atn, xx, yy, zz, filename,
+        dispmolframerate, dispmolquality, dispmolbond);
 }
 /*****************************************************************************
 Callback: write the avi video (Not complete and disabled)
@@ -967,7 +948,7 @@ void video_write_xyz_more_cb(Fl_Widget*mywid, void*data)
 		tmpfilexyz = words.at(0);
 		tmpfilexyz.append(".xyz");
 		tmpfilevideo = words.at(0);
-		tmpfilevideo.append(".avi");
+		tmpfilevideo.append(".ogv");
 		// read data
 		tmpreadxyz.mdxyzpathfile = tmpfilexyz;
 		if (tmpreadxyz.mdxyz_set())

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.excitonresearch.gpview</id>
+  <name>GPView</name>
+  <summary>Wave function analysis and molecular visualization</summary>
+  <metadata_license>Apache-2.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <description>
+    <p>GPView displays molecular structures, trajectories, cube isosurfaces, and scientific plots, and provides wave function and density matrix analysis.</p>
+  </description>
+  <launchable type="desktop-id">org.excitonresearch.gpview.desktop</launchable>
+  <url type="homepage">https://github.com/Exciton-Research/gpview-cpp</url>
+  <content_rating type="oars-1.1"/>
+</component>

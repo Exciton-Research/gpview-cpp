@@ -8,6 +8,11 @@ add_test(NAME cube_regression COMMAND cube_regression "${CMAKE_CURRENT_BINARY_DI
 if(GPVIEW_BUILD_DESKTOP)
   add_test(NAME desktop_help COMMAND gpview --help)
   set_tests_properties(desktop_help PROPERTIES PASS_REGULAR_EXPRESSION "Usage: gpview")
+  add_test(NAME desktop_version COMMAND gpview --version)
+  set_tests_properties(desktop_version PROPERTIES PASS_REGULAR_EXPRESSION "GPView ${PROJECT_VERSION}")
+  add_executable(video_export_regression video_export_regression.cpp ../src/rendering/Image2AVI.cpp)
+  target_link_libraries(video_export_regression PRIVATE gpview_desktop_dependencies)
+  add_test(NAME video_export_regression COMMAND video_export_regression "${CMAKE_CURRENT_BINARY_DIR}")
 endif()
 
 if(GPVIEW_BUILD_DYNAMICS)

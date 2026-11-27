@@ -5,6 +5,7 @@
 /build/
 /build-*/
 /out/
+/dist/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
@@ -38,3 +39,5 @@ core.*
 Thumbs.db
 *.swp
 *~
+__pycache__/
+*.py[cod]

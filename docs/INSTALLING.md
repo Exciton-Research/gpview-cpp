@@ -1,0 +1,40 @@
+# Installing GPView
+
+## Linux x86-64
+
+The release files are `GPView-1.2.0-linux-x86_64.AppImage`, `GPView-1.2.0-linux-x86_64.tar.gz`, a build manifest, and `SHA256SUMS`. The local release builder writes them under `dist/`; these files must be uploaded as release assets before they are available to other users.
+
+Packages include VTK, FLTK, Armadillo, and their numerical runtime libraries. You need a Linux x86-64 desktop with glibc 2.35 or newer, X11 or XWayland, and functioning OpenGL 3.2 or newer drivers. Ubuntu 22.04 is the build baseline; package launch and rendering have been verified on clean Ubuntu 22.04 and 24.04 environments. GPU drivers and the system windowing libraries come from your operating system.
+
+Verify the downloaded files together:
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+For the AppImage:
+
+```sh
+chmod +x GPView-1.2.0-linux-x86_64.AppImage
+./GPView-1.2.0-linux-x86_64.AppImage
+```
+
+If FUSE is unavailable, use `./GPView-1.2.0-linux-x86_64.AppImage --appimage-extract-and-run`, or use the archive:
+
+```sh
+tar -xzf GPView-1.2.0-linux-x86_64.tar.gz
+cd GPView-1.2.0-linux-x86_64
+./GPView examples/water.xyz
+```
+
+Keep the extracted directory together. You can move it anywhere, including a path containing spaces. No compiler, development libraries, root installation, or global library-path changes are needed. Remove the directory or AppImage to uninstall.
+
+Use **File → Open a File** to load a molecule or cube. `./GPView examples/synthetic-orbital.cube` opens the supplied synthetic cube. `./GPView --help` lists startup options. Packaged dependency notices are in `usr/share/licenses/`; `BUILD-INFO.json` records the source revision and bundled library hashes.
+
+## macOS
+
+A compiled Mac release is not available from this Linux build environment. Native app and DMG packaging instructions are in [building releases](RELEASING.md#macos). Once a signed and notarized DMG has been built and tested on a Mac, users can open it and drag `GPView.app` into Applications. Do not advertise a macOS version as supported until that native verification is complete.
+
+## Source builds and dynamics
+
+See [building](BUILDING.md) for development dependencies and the optional Linux dynamics executable. Desktop binary packages do not include the dynamics workflows.

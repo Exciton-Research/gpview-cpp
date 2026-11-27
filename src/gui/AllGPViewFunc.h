@@ -17,6 +17,7 @@ Read and Plot molecular structure
 including Gaussgjf, Gausslog, xyz, pdb, cube files.
 ******************************************************************************/
 void load_molecule_open_cb(Fl_Widget*, void*);
+bool open_molecule_file(const string& path, string& error);
 void screenshot_save_cb(Fl_Widget*, void*);
 void load_molecule_func();
 void molecule_setting_log_opten_cb(Fl_Widget*, void*);

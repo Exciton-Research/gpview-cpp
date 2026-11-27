@@ -30,7 +30,7 @@ private:
 	Fl_Button* but_open_image = new Fl_Button(80, 25, 220, 25, "Load Images");
 	Fl_Value_Input* input_framerate = new Fl_Value_Input(80, 65, 220, 25, "F/s");
 	Fl_Choice* choice_quality = new Fl_Choice(80, 105, 220, 25, "Quality");
-	Fl_Button* but_save_avi = new Fl_Button(80, 145, 220, 25, "Image -> AVI");
+	Fl_Button* but_save_avi = new Fl_Button(80, 145, 220, 25, "Save Movie");
 };
 
 #endif

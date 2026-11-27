@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GPView
+Comment=Wave function analysis and molecular visualization
+Exec=gpview %f
+Icon=gpview
+Terminal=false
+Categories=Science;Chemistry;
+MimeType=chemical/x-xyz;chemical/x-gaussian-input;chemical/x-pdb;
+StartupNotify=true

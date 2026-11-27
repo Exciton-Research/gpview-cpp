@@ -2,7 +2,9 @@
 
 GPView is a C++ program for wave function analysis and visualization, developed by Tian Shi and Ping Wang. The desktop application uses FLTK for its controls and VTK for molecular structures, cube isosurfaces, charts, and matrix plots.
 
-The desktop application and optional dynamics command-line application build on Linux with current dependencies. Desktop startup and software rendering have been checked with VTK 9.5 and FLTK 1.3. See the [build guide](docs/BUILDING.md) for the verified versions and commands, and [release preparation](docs/RELEASING.md) for remaining packaging work.
+Linux x86-64 packaging produces a portable AppImage and an extractable archive with VTK, FLTK, and numerical runtime libraries included. The packages have been checked in clean Ubuntu 22.04 and 24.04 environments without those libraries installed. They require glibc 2.35 or newer, an X11 or XWayland desktop, and OpenGL 3.2 or newer drivers. See [installation](docs/INSTALLING.md) and [building releases](docs/RELEASING.md).
+
+Native macOS `.app` and `.dmg` packaging is prepared but has not been compiled or verified on a Mac. Windows packaging is not verified. The optional Linux dynamics program remains a separate source-build target.
 
 ## Capabilities
 
@@ -19,7 +21,10 @@ The application includes molecular file readers, trajectory viewing, cube arithm
 | `src/dynamics/` | Linux command-line entry point, dynamics workflows, and parameter tables |
 | `resources/windows/` | Application icon and Windows resource definitions |
 | `docs/` | User guide, build status, source map, licensing information, and release preparation |
-| `tests/` | Cube regression, workflow input validation, and command-line checks |
+| `tests/` | Cube regression, workflow input validation, command-line and movie checks |
+| `packaging/` | Desktop integration, icons, Linux builder, and macOS bundle definitions |
+| `tools/` | Local release packaging and installed-package verification |
+| `examples/` | Synthetic molecule and cube examples for trying the viewer |
 
 Generated build output, superseded installation documents, and historical screenshots containing obsolete contacts are excluded from Git. Builds should use a separate `build/` directory.
 

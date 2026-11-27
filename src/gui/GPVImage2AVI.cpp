@@ -22,7 +22,7 @@ Load the fltk window
 ******************************************************************************/
 void img2avi_load_cb(Fl_Widget* widget, void* data)
 {
-	cout << "This function will convert all images to an avi video." << endl;
+	cout << "This function will convert the selected images to an Ogg Theora movie." << endl;
 
 	myimg2avifrate = 20;
 	myimg2aviquality = 2;
@@ -45,39 +45,29 @@ void img2avi_close_cb(Fl_Widget* widget, void* data)
 /******************************************************************************
 Load the transition density matrix
 ******************************************************************************/
-void img2avi_load_img_cb(Fl_Widget* widget, void* data)
+void img2avi_load_img_cb(Fl_Widget*, void*)
 {
-	myimg2avifilenames.clear();
-
-	Fl_Native_File_Chooser*  myfilechooser = new Fl_Native_File_Chooser(0);
-	myfilechooser->type(Fl_Native_File_Chooser::BROWSE_MULTI_FILE);
-	myfilechooser->title("Open a file");
-	myfilechooser->directory(".");
-	myfilechooser->show();
-	if (myfilechooser->count() == 0) return;
-
-	for (int i = 0; i <= myfilechooser->count() - 1; i++)
-	{
-		myimg2avifilenames.push_back((string)myfilechooser->filename(i));
-		//cout << "Read " << myimg2avifilenames.at(i) << endl;
-	}
-	if (myimg2avifilenames.at(0).size() > 2)
-	{
-		vector<string> words;
-		string outdir = "";
-
-		splitsentence(myimg2avifilenames.at(0), words, "\\/.");
-		if (words.at(words.size() - 1) == "bmp" || words.at(words.size() - 1) == "BMP") myimg2avitype = "bmp";
-		if (words.at(words.size() - 1) == "png" || words.at(words.size() - 1) == "PNG") myimg2avitype = "png";
-		if (words.at(words.size() - 1) == "jpeg" || words.at(words.size() - 1) == "JPEG") myimg2avitype = "jpg";
-		if (words.at(words.size() - 1) == "pnm" || words.at(words.size() - 1) == "PNM") myimg2avitype = "pnm";
-		if (words.at(words.size() - 1) == "tif" || words.at(words.size() - 1) == "TIF") myimg2avitype = "tif";
-	}
-	if (myimg2avitype.size() < 2)
-	{
-		Fl::error("File type doesn't support!");
-		return;
-	}
+    Fl_Native_File_Chooser chooser;
+    chooser.type(Fl_Native_File_Chooser::BROWSE_MULTI_FILE);
+    chooser.title("Choose movie frames");
+    chooser.filter("Images\t*.{png,jpg,jpeg,bmp,tif,tiff,pnm}");
+    if (chooser.show() != 0 || chooser.count() == 0)
+        return;
+    vector<string> files;
+    for (int i = 0; i < chooser.count(); ++i)
+        files.emplace_back(chooser.filename(i));
+    string extension = files.front().substr(files.front().find_last_of('.') + 1);
+    transform(extension.begin(), extension.end(), extension.begin(),
+        [](unsigned char c) { return static_cast<char>(tolower(c)); });
+    if (extension == "jpeg") extension = "jpg";
+    if (extension == "tiff") extension = "tif";
+    if (extension != "png" && extension != "jpg" && extension != "bmp" &&
+        extension != "tif" && extension != "pnm") {
+        fl_alert("Unsupported image format.");
+        return;
+    }
+    myimg2avifilenames = std::move(files);
+    myimg2avitype = extension;
 }
 /******************************************************************************
 save quality
@@ -98,50 +88,29 @@ void img2avi_frate_cb(Fl_Widget* widget, void* data)
 /******************************************************************************
 save video
 ******************************************************************************/
-void img2avi_save_video_cb(Fl_Widget* widget, void* data)
+void img2avi_save_video_cb(Fl_Widget*, void*)
 {
-	myimg2avivideofile = "";
-
-	Fl_Native_File_Chooser* mychooser = new Fl_Native_File_Chooser();
-	mychooser->type(Fl_Native_File_Chooser::BROWSE_SAVE_FILE);
-	mychooser->title("Save");
-	mychooser->directory(".");
-	mychooser->preset_file("video.avi");
-	mychooser->filter("*.par");
-	mychooser->show();
-	// check if select cancel
-	if (mychooser->count() == 0)
-	{
-		return;
-	}
-	myimg2avivideofile = (char*)mychooser->filename();
-	if (!fl_filename_match(myimg2avivideofile.c_str(), "*.avi"))
-	{
-		string tmpstr = (string)myimg2avivideofile;
-		tmpstr.append(".par");
-		char * tmpchar = new char[tmpstr.size() + 1];
-		strcpy(tmpchar, tmpstr.c_str());
-		myimg2avivideofile = tmpchar;
-	}
-	// create a new file or replace a current one.
-	int tmplb = 1;
-	ifstream in_data;
-	in_data.open(myimg2avivideofile.c_str());
-	if (in_data.is_open())
-	{
-		tmplb = 0;
-		if (fl_ask("Do you want to replace it?"))
-		{
-			tmplb = 1;
-		}
-	}
-	in_data.close();
-
-	if (tmplb == 1 && myimg2avifilenames.size() > 0)
-	{
-		image2avi* myimg2avi = new image2avi();
-		myimg2avi->img2avi1(myimg2avifilenames, myimg2avivideofile, myimg2avitype, myimg2avifrate, myimg2aviquality);
-	}
+    if (myimg2avifilenames.empty()) {
+        fl_alert("Select movie frames first.");
+        return;
+    }
+    Fl_Native_File_Chooser chooser;
+    chooser.type(Fl_Native_File_Chooser::BROWSE_SAVE_FILE);
+    chooser.title("Save Ogg Theora movie");
+    chooser.preset_file("GPView.ogv");
+    chooser.filter("Ogg Theora movie\t*.ogv");
+    chooser.options(Fl_Native_File_Chooser::SAVEAS_CONFIRM);
+    if (chooser.show() != 0 || chooser.count() == 0)
+        return;
+    string filename = chooser.filename();
+    if (filename.size() < 4 || filename.substr(filename.size() - 4) != ".ogv")
+        filename += ".ogv";
+    try {
+        image2avi writer;
+        writer.img2avi1(myimg2avifilenames, filename, myimg2avitype,
+            myimg2avifrate, myimg2aviquality);
+    } catch (const std::exception& error) {
+        fl_alert("%s", error.what());
+    }
 }
-
 #endif

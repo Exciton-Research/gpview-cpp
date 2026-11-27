@@ -24,7 +24,7 @@ fltkgui::fltkgui(int mywin_ww, int mywin_hh)
 	mymenubar_main->add("Graphics/Plot DOS and Spectrum", 0, plds_load_win_cb);
 	mymenubar_main->add("Graphics/Matrix Contours and Color Maps", 0, contourplot_load_win_cb);
 	mymenubar_main->add("Graphics/View NonAdiabaticESMD", 0, namd_load_win_cb);
-	mymenubar_main->add("Graphics/Images2AVI", 0, img2avi_load_cb);
+	mymenubar_main->add("Graphics/Images to Movie", 0, img2avi_load_cb);
 	//mymenubar_main->add("Tools/Density Analysis (Cube)/Reduced Density Gradient", 0, RDG_cube_load_cb, 0, FL_MENU_INACTIVE);
 	mymenubar_main->add("Analysis/Extract G09 rwf dumped files", 0, rwf_extract_load_cb);
 	mymenubar_main->add("Analysis/Density Matrix Analysis/1TDM Analysis", 0, tdm_ana_load_cb);
