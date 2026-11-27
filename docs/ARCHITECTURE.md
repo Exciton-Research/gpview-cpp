@@ -25,7 +25,7 @@ These paths are retained for the sibling Python project's C++ reference driver. 
 
 ## Linux dynamics workflows
 
-`src/dynamics/mainQD.cpp` is a separate Linux command-line entry point. The dynamics target defines `GPVIEW_WITH_DYNAMICS` and links GSL. `1000.cpp` dispatches numbered workflows; `WorkflowParameters.h` validates explicit inputs before calling the calculation routines. The other numbered files and named helpers implement dynamics and Gaussian job processing. These files retain their own GPL notices. See [dynamics inputs](DYNAMICS.md) for the command-line interface.
+`src/dynamics/mainQD.cpp` is a separate Linux command-line entry point. The dynamics target defines `GPVIEW_WITH_DYNAMICS` and links GSL. `1000.cpp` dispatches numbered workflows; `WorkflowParameters.h` validates explicit inputs before calling the calculation routines. The other numbered files and named helpers implement dynamics and Gaussian job processing. See [dynamics inputs](DYNAMICS.md) for the command-line interface.
 
 `src/dynamics/ping/` contains the historical machine presets and basis-function parameter tables. `GPVIEW_DYNAMICS_DATA_DIR` can select a directory containing `ping/`. Otherwise the program checks its configured installation data directory, then uses the directory containing `hmpath.cpp` for a source-tree build.
 

@@ -2,7 +2,7 @@
 
 GPView is a C++ program for wave function analysis and visualization, developed by Tian Shi and Ping Wang. The desktop application uses FLTK for its controls and VTK for molecular structures, cube isosurfaces, charts, and matrix plots.
 
-The desktop application and optional dynamics command-line application build on Linux with current dependencies. Desktop startup and software rendering have been checked with VTK 9.5 and FLTK 1.3. See the [build guide](docs/BUILDING.md) for the verified versions and commands, and [release preparation](docs/RELEASING.md) for remaining packaging and licensing work.
+The desktop application and optional dynamics command-line application build on Linux with current dependencies. Desktop startup and software rendering have been checked with VTK 9.5 and FLTK 1.3. See the [build guide](docs/BUILDING.md) for the verified versions and commands, and [release preparation](docs/RELEASING.md) for remaining packaging work.
 
 ## Capabilities
 
@@ -18,7 +18,7 @@ The application includes molecular file readers, trajectory viewing, cube arithm
 | `src/rendering/` | VTK molecular, cube, chart, contour, and movie rendering |
 | `src/dynamics/` | Linux command-line entry point, dynamics workflows, and parameter tables |
 | `resources/windows/` | Application icon and Windows resource definitions |
-| `docs/` | User guide, build status, source map, licensing review, and release preparation |
+| `docs/` | User guide, build status, source map, licensing information, and release preparation |
 | `tests/` | Cube regression, workflow input validation, and command-line checks |
 
 Generated build output, superseded installation documents, and historical screenshots containing obsolete contacts are excluded from Git. Builds should use a separate `build/` directory.
@@ -42,4 +42,4 @@ Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
 ## Licensing
 
-The repository retains its existing [MIT license](LICENSE). Imported dynamics files also carry GPL version 3 or later notices. Preserve the file-level notices and see the [licensing inventory](docs/LICENSING.md) before choosing release terms. Licensing reconciliation remains open.
+GPView C++ is licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). Author credits are preserved in the source and [NOTICE](NOTICE). External libraries retain their own licenses; see [licensing information](docs/LICENSING.md).

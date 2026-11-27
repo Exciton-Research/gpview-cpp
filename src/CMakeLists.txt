@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 include(Sources.cmake)
 find_package(Armadillo REQUIRED)
 

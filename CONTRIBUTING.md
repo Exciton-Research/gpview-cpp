@@ -4,7 +4,7 @@ The current priority is to maintain the restored C++ build while preserving its 
 
 ## Scope of changes
 
-Keep dependency updates and user interface changes separate from numerical code. Preserve numerical formulas, constants, algorithms, and conventions unless a numerical change is explicitly requested and reviewed. Preserve existing author credits and license notices. New external code or assets need an identified source and license; the outstanding licensing questions are recorded in [the licensing inventory](docs/LICENSING.md).
+Keep dependency updates and user interface changes separate from numerical code. Preserve numerical formulas, constants, algorithms, and conventions unless a numerical change is explicitly requested and reviewed. Preserve existing author credits and Apache-2.0 identifiers. Contributions are provided under the Apache License, Version 2.0. New external code or assets need an identified source and license; see [licensing information](docs/LICENSING.md).
 
 Use a separate build directory and keep generated project files, local parameter overrides, credentials, and private molecular data out of commits.
 

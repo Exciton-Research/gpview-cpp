@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #ifdef GPVIEW_WITH_DYNAMICS
 #include "hmpath.h"
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #ifndef GPVIEW_WORKFLOW_PARAMETERS_H
 #define GPVIEW_WORKFLOW_PARAMETERS_H
 

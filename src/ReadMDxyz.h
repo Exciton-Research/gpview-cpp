@@ -1,6 +1,7 @@
 /******************************************************************************
 <GPView>
 Copyright (C) <Since 2015>  <Tian Shi, Ping Wang>
+SPDX-License-Identifier: Apache-2.0
 ******************************************************************************/
 #ifndef _readmdxyzfile_h_
 #define _readmdxyzfile_h_

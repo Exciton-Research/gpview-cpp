@@ -30,6 +30,6 @@ PNG screenshot actions and movie-export code are present. Screenshots use VTK's 
 
 ## Linux dynamics workflows
 
-The Linux command-line program is separate from the desktop viewer. Its entry point is `src/dynamics/mainQD.cpp`, with numbered workflows dispatched by `1000.cpp`. See [dynamics inputs](DYNAMICS.md) for required keys. It uses GSL and historical Gaussian job-processing helpers. These modules retain their own GPL notices; see [licensing](LICENSING.md).
+The Linux command-line program is separate from the desktop viewer. Its entry point is `src/dynamics/mainQD.cpp`, with numbered workflows dispatched by `1000.cpp`. See [dynamics inputs](DYNAMICS.md) for required keys. It uses GSL and historical Gaussian job-processing helpers. External dependencies retain their own licenses; see [licensing](LICENSING.md).
 
 The bundled `ping/` tables contain historical machine presets and user-specified basis-function counts. Review them for the actual calculation environment. The `GPVIEW_DYNAMICS_DATA_DIR` environment variable selects a directory containing `ping/` when an alternate table set is needed.

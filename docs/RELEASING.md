@@ -1,13 +1,13 @@
 # GPView release preparation
 
-The source is organized and the Linux builds and startup checks pass. This source snapshot includes build instructions and automated checks; a packaged binary release still needs broader workflow coverage and resolved release terms.
+The source is organized and the Linux builds and startup checks pass. This source snapshot is licensed under Apache-2.0 and includes build instructions and local checks. A packaged binary release still needs broader workflow coverage and dependency notices.
 
 ## Repository contents
 
 - [x] Group desktop startup, controls, rendering, and Linux dynamics sources.
 - [x] Keep generated build output out of Git.
 - [x] Replace old installer instructions and private email contacts with current repository documentation.
-- [x] Preserve author credits, scientific citation, and file-level license notices.
+- [x] Preserve author credits and the scientific citation, and apply Apache-2.0 source notices.
 - [x] Add a source map, build notes, contribution guide, and citation metadata.
 - [x] Build separate desktop and dynamics executables with discovered dependencies.
 - [x] Verify desktop startup, molecule rendering, event processing, and PNG capture on Linux.
@@ -15,7 +15,7 @@ The source is organized and the Linux builds and startup checks pass. This sourc
 
 ## Before publication
 
-- [ ] Reconcile the root MIT license with the imported GPL notices and confirm the intended terms for the source, current documentation, and application icon. See [licensing](LICENSING.md).
+- [x] Apply Apache-2.0 consistently to the project license, source headers, and citation metadata. See [licensing](LICENSING.md).
 - [ ] Review the matplot attribution in `src/rendering/ContourPlot.h` and identify any incorporated code and applicable terms.
 - [ ] Review the exact files and history to be published. `.local/` is an ignored local archive and must stay outside release archives as well as Git commits.
 - [x] Document this as a source snapshot with a verified Linux toolchain and remaining runtime coverage limits.

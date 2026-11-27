@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Sources are grouped explicitly so optional workflows do not enter other targets.
 
 set(GPVIEW_SHARED_SOURCES

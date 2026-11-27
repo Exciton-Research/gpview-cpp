@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 add_executable(cube_regression
   cube_regression.cpp
   ../src/GenFunc.cpp ../src/ReadG09Cube.cpp ../src/WriteG09Cube.cpp)

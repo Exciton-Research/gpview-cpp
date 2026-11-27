@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #include "ReadG09Cube.h"
 #include "WriteG09Cube.h"
 #include <stdexcept>
