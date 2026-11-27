@@ -1,8 +1,8 @@
 {
   "project": "GPView",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "Apache-2.0",
-  "commit": "cf6e3c7664dbec8de514de7038aeae9ca6b80401",
+  "commit": "c0b23e2059aea7c915b92bb1c48f873bd732273c",
   "dirty_source": false,
   "platform": "Linux x86-64",
   "glibc_baseline": "2.35",

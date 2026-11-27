@@ -1,6 +1,6 @@
 # Windows build and packaging
 
-The desktop application cross-compiles to a Windows x86-64 executable. Five Windows source tests pass under Wine 6.0.3: real/complex BLAS and LAPACK, cube regression, usage, version, and PNG/JPEG movie export. Twelve relocated-package checks also pass, including molecule/cube rendering, screenshots, invalid input, and launching with SDK directories removed from DLL search paths. These are Wine checks; native Windows verification remains pending.
+The desktop application cross-compiles to a Windows x86-64 executable. Five Windows source tests pass under Wine 6.0.3: real/complex BLAS and LAPACK, cube regression, usage, version, and PNG/JPEG movie export. Thirteen ZIP/package checks also pass in a fresh Wine prefix, including molecule/cube rendering, screenshots, invalid input, launching with SDK directories removed from DLL search paths, and checksums. These are Wine checks; native Windows verification remains pending. The downloadable preview is linked in [installation](INSTALLING.md#windows-x86-64-preview).
 
 The checked toolchain uses MinGW-w64 GCC 10, VTK 9.6.2, FLTK 1.4.5, upstream Armadillo 10.8.2, and OpenBLAS 0.3.34. The numerical and dynamics source files remain unchanged. The Windows resource now compiles with both toolchains, and startup includes the platform declarations before headers that import the standard namespace.
 
@@ -49,7 +49,9 @@ Repeat `--runtime-dir` for separate SDKs. Native packaging uses the PE inspectio
 To verify the downloaded ZIP on a Windows computer with Python installed:
 
 ```powershell
-python tools/verify-windows-package.py dist/windows/GPView-1.2.0-windows-x86_64-preview.zip --output-dir windows-verification
+python tools/verify-windows-package.py dist/windows/GPView-1.2.1-windows-x86_64-preview.zip --output-dir windows-verification
 ```
 
 End users only need to extract the package and launch `bin/gpview.exe`. Python is used for verification, not for running the application. A working OpenGL 3.2 or newer graphics driver is required. Run the native check before advertising Windows as a verified release platform.
+
+The 1.2.1 interactive Wine check also opens and cancels native file dialogs, loads a cube through the GUI, verifies that it fits the view, and saves screenshots. This uses the shared document opener and preserves the numerical implementations.

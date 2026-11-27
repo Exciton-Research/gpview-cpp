@@ -22,9 +22,9 @@ python3 tools/package-linux.py --linuxdeploy /path/to/squashfs-root/usr/bin/linu
 
 The script builds and runs CTest, installs into a temporary AppDir, collects runtime libraries and their Ubuntu copyright/license texts, verifies runtime paths and glibc requirements, and creates:
 
-- `GPView-1.2.0-linux-x86_64.AppImage`
-- `GPView-1.2.0-linux-x86_64.tar.gz`
-- `GPView-1.2.0-linux-x86_64.build-info.json`
+- `GPView-1.2.1-linux-x86_64.AppImage`
+- `GPView-1.2.1-linux-x86_64.tar.gz`
+- `GPView-1.2.1-linux-x86_64.build-info.json`
 - `SHA256SUMS`
 
 The manifest records the source commit, compiler, packaging tool hash, library hashes, and dependency package/source versions. Packages refuse uncommitted source by default; `--allow-dirty` is only for local development. Neither `.git/` nor the ignored `.local/` archive is copied into binary packages.
@@ -62,7 +62,7 @@ Before publishing either architecture, test the copied app on a second Mac witho
 
 ## Publishing
 
-The verified Linux 1.2.0 AppImage, portable archive, build manifest, and checksums are committed under `dist/`. The ignore rules explicitly select these release files; other packaging output remains ignored. When committing a new binary version, update those entries and the download links together. Preserve the source revision recorded in each build manifest so the executable remains traceable to the code used to build it.
+The verified Linux 1.2.1 AppImage, portable archive, build manifest, and checksums are committed under `dist/`. The Windows x86-64 preview and its manifest/checksums are committed under `dist/windows/`; see [Windows packaging](WINDOWS.md) for its Wine verification and native Windows status. The ignore rules explicitly select these release files; other packaging output remains ignored. When committing a new binary version, update those entries and the download links together. Preserve the source revision recorded in each build manifest so the executable remains traceable to the code used to build it.
 
 GitHub release assets can also provide these downloads. Include the verified runtime platforms and remaining limitations in release notes. Tag the exact source revision used by the packages; preserve the existing release tags.
 

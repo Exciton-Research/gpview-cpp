@@ -1,0 +1,658 @@
+{
+  "project": "GPView",
+  "version": "1.2.1",
+  "license": "Apache-2.0",
+  "commit": "c0b23e2059aea7c915b92bb1c48f873bd732273c",
+  "dirty_source": false,
+  "architecture": "x86_64",
+  "validation_runtime": "Wine on Linux",
+  "native_windows_verified": false,
+  "compiler": "/usr/bin/x86_64-w64-mingw32-g++",
+  "compiler_version": "10.0.0",
+  "executable_sha256": "a7ec2fd6651453b80b732aa964496a3b6ebcacb9acb3be8a5b6fa90fabf7ca6e",
+  "libraries": [
+    {
+      "file": "libarmadillo.dll",
+      "sha256": "97152289c194e06e4bc00e51c1064a3a41e391ca2f9deeebb2b716bffbe948c5"
+    },
+    {
+      "file": "libarpack.dll",
+      "sha256": "005f0601b1f28c823b6f7470bea0603f116ab98504e4b055172327583a762502"
+    },
+    {
+      "file": "libbrotlicommon.dll",
+      "sha256": "121006fe45e8bd12b1929f86e1efb1dbd1c6291118f9a409693ce8c030f1cefb"
+    },
+    {
+      "file": "libbrotlidec.dll",
+      "sha256": "dab7d47981ee887865d1f82dcbcc8fc4c7a43942278bb27877e168909e10d346"
+    },
+    {
+      "file": "libbz2-1.dll",
+      "sha256": "a4fbb97c26662d2b8a80bf4597ed3effb69b12048b0cb1eef2c3f211e2e66673"
+    },
+    {
+      "file": "libdeflate.dll",
+      "sha256": "4be2ffe36137f533825a853642051f2c1f6ddd2f6515e33c2c32712bc9a6d214"
+    },
+    {
+      "file": "libexpat-1.dll",
+      "sha256": "d96eafff7e3356e13aab6b569cc373ef61b1b2b9489803f45561cbfeaf70ee1b"
+    },
+    {
+      "file": "libfmt-12.dll",
+      "sha256": "028c3455bb1b6cab808445411b405d614b53b9c90f7cdc2eb645349a664a8d68"
+    },
+    {
+      "file": "libfreetype-6.dll",
+      "sha256": "9f62ad75bdc24573940f2e0b0db1848464ce02928926808885e3744fc5272add"
+    },
+    {
+      "file": "libgcc_s_seh-1.dll",
+      "sha256": "3776dae2a0a196651bc9a5f3e79cfdebcf7a63c7ac522a9b2f9b1604996e1e1b"
+    },
+    {
+      "file": "libgfortran-5.dll",
+      "sha256": "ffcc606500a98da350e2d35ea913d1b2a86036bffa79e56009e11e3cd01b07c3"
+    },
+    {
+      "file": "libglib-2.0-0.dll",
+      "sha256": "84b15dc907fd1d3bb1cd799fc034d2edcbc3946c8c4acd6a8dd3ace381f9e568"
+    },
+    {
+      "file": "libgomp-1.dll",
+      "sha256": "5618c32eba0b9ccb7c9896435e0d51dd53c958f001887323a79d7303ef10396a"
+    },
+    {
+      "file": "libgraphite2.dll",
+      "sha256": "063a9ad34a5ec87d038b4646660957395224ecf2cf707917256b7d251a7c5f57"
+    },
+    {
+      "file": "libharfbuzz-0.dll",
+      "sha256": "e8ffc111297c498091691a90ece1aea2f259f4d86fda4fc3c74d0e0acb5e9c1d"
+    },
+    {
+      "file": "libiconv-2.dll",
+      "sha256": "587bd8c780e89f5d834c251accc6053f479713184c433e0f1bab898ee0aa3751"
+    },
+    {
+      "file": "libintl-8.dll",
+      "sha256": "0537c3dd2378218508ebe3cc416d72a99ee2d24ae1c5525e23458f32544ef861"
+    },
+    {
+      "file": "libjbig-0.dll",
+      "sha256": "9286b1f637ff4a249d81238ea9c9ebf4fb083727dfc4235c750bf749606d85f0"
+    },
+    {
+      "file": "libjpeg-8.dll",
+      "sha256": "49aae36dc96d8dd9ca3a3c126b261d7ff3deeda1040e9bc32149db0763dff849"
+    },
+    {
+      "file": "liblerc.dll",
+      "sha256": "6887fb5aeabf382a835a4cb693025e8d48d9c90e82ca4eae5d2d8ffb70c6ca9a"
+    },
+    {
+      "file": "liblz4.dll",
+      "sha256": "62d63150767e5e2b5db059e5a899cf8c2285b31611fa83f90a5ed8f61b1682ba"
+    },
+    {
+      "file": "liblzma-5.dll",
+      "sha256": "ccb6a179acf35e704b2ffd7f232677982c4856bd1dda1341713a27518cf97ce1"
+    },
+    {
+      "file": "libogg-0.dll",
+      "sha256": "3038ce8d161324a6349bf7c83b78493857ff6a3501e3adb3d541c6a07bd94a57"
+    },
+    {
+      "file": "libopenblas.dll",
+      "sha256": "336e3f763e7564568f3db155d7426e0095a6bf3e8dce15de81e3b3bcade1054a"
+    },
+    {
+      "file": "libpcre2-8-0.dll",
+      "sha256": "26fb276dc3a6179d889684a8ec0e3f012a7da60d9bf4c755822340c5268cb8dc"
+    },
+    {
+      "file": "libpng16-16.dll",
+      "sha256": "4a33007395f1d30881d0c185c120f1ecf05c8ebb520933068902ddc1f6c58506"
+    },
+    {
+      "file": "libpugixml.dll",
+      "sha256": "201875d42c8f412de0967b377663aa7eaa036b5ba1291d107cfae85ab8b07859"
+    },
+    {
+      "file": "libquadmath-0.dll",
+      "sha256": "f0eb395863fed82e9ed0c3c8ca2d3dff6e683e3421fa26eae0feeb3f8eee930b"
+    },
+    {
+      "file": "libsharpyuv-0.dll",
+      "sha256": "ab0c9f61dc69b6bcdff1011e215f8d5fd6e5096aba9be3386ab87f217fbbeffe"
+    },
+    {
+      "file": "libstdc++-6.dll",
+      "sha256": "d5f362b6956185e24af7c710ae9ed794af92ffa325e50a165c26a1a31f35d694"
+    },
+    {
+      "file": "libtbb12.dll",
+      "sha256": "ddfd5f7cdb888f88e314f4307d1a14bf8c724697996acadeafb15891bf002fb2"
+    },
+    {
+      "file": "libtheora-1.dll",
+      "sha256": "9a444d18ce7bdc19ce235ee39259a0cb15446e4821534346a8647048d911ae52"
+    },
+    {
+      "file": "libtiff-6.dll",
+      "sha256": "8f9dd61dbac532e61e79b7ad864b47e2e10b10ba152f7e3073e8fad8fc5f7d65"
+    },
+    {
+      "file": "libvtkchartscore.dll",
+      "sha256": "9e69c63c74bbe69ee235dc9ccf95e84907d83b9a11ae2f441cc1c3c0eef667b3"
+    },
+    {
+      "file": "libvtkcommoncolor.dll",
+      "sha256": "4a565d2fdaf9a3490ea37c1aac28f2c2c8ef60fc9024349945f5b35f5285f5b9"
+    },
+    {
+      "file": "libvtkcommoncomputationalgeometry.dll",
+      "sha256": "c30b554a40b594ae688b47262b577efc112d07ff32cc044ac5e35e48337c28fd"
+    },
+    {
+      "file": "libvtkcommoncore.dll",
+      "sha256": "5547cf48af1b040ee288dc8acbc2b59380b0a1a1ec5c7dde5c7d44cc2d95a12b"
+    },
+    {
+      "file": "libvtkcommondatamodel.dll",
+      "sha256": "09684203b27403cba2f40de0481f6054744147ebda1ca1c1f1e87e03fd59c20a"
+    },
+    {
+      "file": "libvtkcommonexecutionmodel.dll",
+      "sha256": "500f159aa5a78bba3762fec0eeaeb2704719108a045c524dd8b23735a541840c"
+    },
+    {
+      "file": "libvtkcommonmath.dll",
+      "sha256": "7087f738067cf1edceb1b17f3f6aa0f71570ecfaa8a26e7f632c7000dd463857"
+    },
+    {
+      "file": "libvtkcommonmisc.dll",
+      "sha256": "bfa7a35f14d63c301d782cf2dbc73286d452f73edfa5dbd98ece9cd2aac53f06"
+    },
+    {
+      "file": "libvtkcommonsystem.dll",
+      "sha256": "af725b63fbd43249c62b490c285f56fd2551f964ca47a41082a6cf4e2b0e9133"
+    },
+    {
+      "file": "libvtkcommontransforms.dll",
+      "sha256": "51bb7dae9dafdfd2821cf7d3a81dd0db613803db97fcdf781f41ff88718b323e"
+    },
+    {
+      "file": "libvtkdicomparser.dll",
+      "sha256": "a544a0dec459477631ed1a5e1af657e8e9afc4461a5ef1faa434d6d7be215527"
+    },
+    {
+      "file": "libvtkdomainschemistry.dll",
+      "sha256": "ab91496c616456fd59d52f04fbab9da2f26aea677eb98e32c5293be6a17979de"
+    },
+    {
+      "file": "libvtkfilterscellgrid.dll",
+      "sha256": "9952ad5601c9075f325f0fff3de060626f88da9ed55801c9adc211143a7a4aa7"
+    },
+    {
+      "file": "libvtkfilterscore.dll",
+      "sha256": "8e418fe130e8530fb02b8c52b095502b4c730689ed30c3401be4bf79db0eb3c1"
+    },
+    {
+      "file": "libvtkfiltersextraction.dll",
+      "sha256": "e11f120bb111b1b097da065fa452e5668813f0edc0591a5acc29fe50817d4c04"
+    },
+    {
+      "file": "libvtkfiltersgeneral.dll",
+      "sha256": "0a3fdd09f59540197d0ba79e250fd2a0bf32e9f111243ff11adf99ffc577c7e8"
+    },
+    {
+      "file": "libvtkfiltersgeometry.dll",
+      "sha256": "cc70d51641fe52052d5d61f458a45cd3050ca529f7a94233529fe933a34ac671"
+    },
+    {
+      "file": "libvtkfiltershybrid.dll",
+      "sha256": "b778e5035ba73316cae89f2f2769af5c08fd8f6fd61e00dbaf2866f868df95a2"
+    },
+    {
+      "file": "libvtkfiltershypertree.dll",
+      "sha256": "f0ff093cb8ffa691e025777c72574c648619a10da8cf96ea8c2b7aaf6193e7a7"
+    },
+    {
+      "file": "libvtkfiltersmodeling.dll",
+      "sha256": "76c9bdcb588da2e17a204de92582304d49b0b95739e623f93ace5a612de82f01"
+    },
+    {
+      "file": "libvtkfiltersreduction.dll",
+      "sha256": "898614d8f5cc3fac63f73294119a7062545c9e01064e607535c0bb4d8b4f5362"
+    },
+    {
+      "file": "libvtkfilterssources.dll",
+      "sha256": "3dce66d35fdefd1dfa6df207ce5f90386240dcc76de16f72c21870deb688dbfb"
+    },
+    {
+      "file": "libvtkfiltersstatistics.dll",
+      "sha256": "12f67645eaff0d59762715fc93ce261c8954dfac6ce8a2425f35e566cd52a361"
+    },
+    {
+      "file": "libvtkfilterstexture.dll",
+      "sha256": "ad56dd371803cba5262ede466b342cf82841366eb56dd4dd3dabf88074dc111e"
+    },
+    {
+      "file": "libvtkfiltersverdict.dll",
+      "sha256": "96ba66c5a929a3cac00bb5f9d977fcc18a49285970e39e9ef24e40009b770717"
+    },
+    {
+      "file": "libvtkglad.dll",
+      "sha256": "b050ffc1d8d82c87fef5db55c9dfb6837831854fc96caa1244b84209f917a68a"
+    },
+    {
+      "file": "libvtkimagingcore.dll",
+      "sha256": "31aebb78538e8d0696002893ebafc3515df208f533ae4bdfa6c548c6defef2b0"
+    },
+    {
+      "file": "libvtkimaginggeneral.dll",
+      "sha256": "c46f5a15c1cd717ea72c97ad8e0640c8e2e15a7bcbdea60eeb6e8fa484b02a72"
+    },
+    {
+      "file": "libvtkimagingsources.dll",
+      "sha256": "91dfdda8075ccc9e74e10b35b8f21cefb30cbf4381173bac1d7d0e1b6fa7bd81"
+    },
+    {
+      "file": "libvtkinfoviscore.dll",
+      "sha256": "dc83153b23602ccb5264d65b4c642c4b87dcf9e3358aaceb6baae307562a48d8"
+    },
+    {
+      "file": "libvtkinteractionstyle.dll",
+      "sha256": "982206211f454cdf4f20fbc7cc8071e77895c4fb61649f5677181a2b105afd6c"
+    },
+    {
+      "file": "libvtkinteractionwidgets.dll",
+      "sha256": "377c85f685a3c0edee9eb61795f0ff8e5c1b9b1f0f1ca782b6456f45e21badb7"
+    },
+    {
+      "file": "libvtkiocellgrid.dll",
+      "sha256": "ad1ea35f6afa71d67f8bbec22f5ef26659843643e1f0ef9669bea26a5ad629e2"
+    },
+    {
+      "file": "libvtkiochemistry.dll",
+      "sha256": "74eb8ccd099ea25ca2334b138e1a349306e97e01dc038f611fd0ab48c7cd3772"
+    },
+    {
+      "file": "libvtkiocore.dll",
+      "sha256": "bff62f6da8ab792f9211d0ec5b1388d0cf05934ee780d3556550bf6e08d810a3"
+    },
+    {
+      "file": "libvtkioimage.dll",
+      "sha256": "7112acaaed3e8672693ba7bbcbef39b278c641f07ed954665a2b5a1538315640"
+    },
+    {
+      "file": "libvtkiolegacy.dll",
+      "sha256": "bdddda6ec243a19a73cab8944fe67193741fb19d1e0194e88de7aa8f4d3fc7b3"
+    },
+    {
+      "file": "libvtkiomovie.dll",
+      "sha256": "de170aacf7a44b5e2193166e305e1c4b835ca4047d142ee9d52cf4aba7361c8a"
+    },
+    {
+      "file": "libvtkiooggtheora.dll",
+      "sha256": "6af206f9ecdb0cfb45c7c98801073dc87d74a3e63ebd869267011124d6edd11b"
+    },
+    {
+      "file": "libvtkioxml.dll",
+      "sha256": "6ece30d7454f141a44f199d23988473ccf46cda06f7d56edacc176edb62fd85b"
+    },
+    {
+      "file": "libvtkioxmlparser.dll",
+      "sha256": "9e48a1b2a1f70df22a64564ea78ad93b62d37ca90948520de7f269b5efb7e9b8"
+    },
+    {
+      "file": "libvtkkissfft.dll",
+      "sha256": "047876f0c5d07571731583311a2461d44d5b6888af50b5e03be0f6ee7a8f9b63"
+    },
+    {
+      "file": "libvtkloguru.dll",
+      "sha256": "6e6b1df6dfa039c3c4eb173a88ac604a1ef2d6a0e581f102237996761b27f249"
+    },
+    {
+      "file": "libvtkmetaio.dll",
+      "sha256": "f750b66324a351d16bfa15ebb3ba7cb7c4b2ef26884d273b833553819bbd1ee8"
+    },
+    {
+      "file": "libvtkparallelcore.dll",
+      "sha256": "51e18cb0ccc1775abe7d9bc3991ba8dd6786058e25769f463704f2d35157f86f"
+    },
+    {
+      "file": "libvtkparalleldiy.dll",
+      "sha256": "97b91134c26535fcc2ea51e53acb07050e0a344726e10e5ec8389e0157fd9356"
+    },
+    {
+      "file": "libvtkrenderingannotation.dll",
+      "sha256": "14236b442795da8e4fbdd6d551294d8e2c901dbe1a638d9dd16a0178933358af"
+    },
+    {
+      "file": "libvtkrenderingcontext2d.dll",
+      "sha256": "566fb9511d7b9185d8a8fe979b798758d74f9bcfc4fbe4353bd417f139babd1f"
+    },
+    {
+      "file": "libvtkrenderingcontextopengl2.dll",
+      "sha256": "8b2bb7ce6a4eea59a2c68dc0050df516409b5ad360c4564ad53ed241c40710b9"
+    },
+    {
+      "file": "libvtkrenderingcore.dll",
+      "sha256": "650b7e3be314fa77c6a223df25e1a2406d42b71b3f0770d88ca283e304d40f89"
+    },
+    {
+      "file": "libvtkrenderingfreetype.dll",
+      "sha256": "07416a1880bcdea002cd2cbf3470287f3e90e1a1e53f4f2d22a467b36e5c8007"
+    },
+    {
+      "file": "libvtkrenderinghypertreegrid.dll",
+      "sha256": "2dfe6e12c06e96d65fdf190f5a12a473d76aed9696e04ca8e049f44cd2344228"
+    },
+    {
+      "file": "libvtkrenderinglabel.dll",
+      "sha256": "1c2a8a7544b85d27fce3fdb882f409accbf8880b02b9c9171d7a416f0dc3afcf"
+    },
+    {
+      "file": "libvtkrenderinglod.dll",
+      "sha256": "ab2e42a69705467ce72221a436852ab3d94ac75cb86ec16d651c5d1f1d7b6c06"
+    },
+    {
+      "file": "libvtkrenderingopengl2.dll",
+      "sha256": "6595064913b40e9e449bc861b23b0cae134f31d758c5c9b4c1ab67d1fed5d790"
+    },
+    {
+      "file": "libvtkrenderingui.dll",
+      "sha256": "97a2f0df6688ba54c9a79839921942f51cb9d18d645a797646a5637341ffabf0"
+    },
+    {
+      "file": "libvtkscn.dll",
+      "sha256": "62b06e85ca7c9b60124b64631d0bd58af71ebea1070d1b281e18d8db87410791"
+    },
+    {
+      "file": "libvtksys.dll",
+      "sha256": "c826770e06e2ad016562411a72989851eb4fcc223cae93fd9fc90f51357b5082"
+    },
+    {
+      "file": "libvtktoken.dll",
+      "sha256": "75b0d8f7e4c865bef6c2b1efaa6b5bf66663c1632aed772093d770dbef1eeb17"
+    },
+    {
+      "file": "libvtkverdict.dll",
+      "sha256": "209500a8dcdc5b527bd3c5cd1390c957876c750acee5ca63d2b88e8c849e56da"
+    },
+    {
+      "file": "libvtkviewscontext2d.dll",
+      "sha256": "2dbf248dfc441a4e9a1c750822772c0b6e22d9a2166db034cba44c7bca105222"
+    },
+    {
+      "file": "libvtkviewscore.dll",
+      "sha256": "ab45b768bba5ea34118780b7bd53d335a389a52e4362493b15f7292189aa98ac"
+    },
+    {
+      "file": "libwebp-7.dll",
+      "sha256": "c6c21a10f8cfe13270832e64640b82709e1d87b956b5f15af435a6c25acd6bbf"
+    },
+    {
+      "file": "libwinpthread-1.dll",
+      "sha256": "98a4fea591385952cad1c532f4a92606358630976e9ede5fcf115ab945305a09"
+    },
+    {
+      "file": "libz-1.dll",
+      "sha256": "b82cab3e02b60e664c19eb3459f6e6ca7f6165a727bbb18f48dee0474b42a920"
+    },
+    {
+      "file": "libzstd.dll",
+      "sha256": "b95c223a9548a9ecf51377c962e0bc8f0c51eb0c6f67a296dbc885996f0dd40d"
+    },
+    {
+      "file": "zlib1.dll",
+      "sha256": "72df18f3a7c8e9341c776a5a23c2dfb2524dbbf1f343c3012cb1178436535a29"
+    }
+  ],
+  "wine_version": "wine-6.0.3 (Ubuntu 6.0.3~repack-1)",
+  "dependency_packages": {
+    "runtime_packages": [
+      {
+        "package": "mingw-w64-x86_64-arpack",
+        "version": "3.9.1-9",
+        "filename": "mingw-w64-x86_64-arpack-3.9.1-9-any.pkg.tar.zst",
+        "sha256": "2a2fd199b4fe07de3a19a750f7176d2e078c9324260e875fc22fd36c51dd08e2"
+      },
+      {
+        "package": "mingw-w64-x86_64-brotli",
+        "version": "1.2.1-1",
+        "filename": "mingw-w64-x86_64-brotli-1.2.1-1-any.pkg.tar.zst",
+        "sha256": "3163fae24021624b49d3372a6a7fe05c0f3e01b301e65fcbcb3a95557019fb2d"
+      },
+      {
+        "package": "mingw-w64-x86_64-bzip2",
+        "version": "1.0.8-4",
+        "filename": "mingw-w64-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+        "sha256": "123768f30ae14ba654a6feb70f8526146a331bc85f831a91a549ffb3f6cbffc7"
+      },
+      {
+        "package": "mingw-w64-x86_64-expat",
+        "version": "2.10.0-1",
+        "filename": "mingw-w64-x86_64-expat-2.10.0-1-any.pkg.tar.zst",
+        "sha256": "5db410fd909aa6b25e063d720ed36211efaf2de6c39a9e984cf0f494a4f573d3"
+      },
+      {
+        "package": "mingw-w64-x86_64-fmt",
+        "version": "12.2.1-1",
+        "filename": "mingw-w64-x86_64-fmt-12.2.1-1-any.pkg.tar.zst",
+        "sha256": "0fdbfdc2760a3e36363e48f6125075e65b036284a500a09e11582ee94046a6e9"
+      },
+      {
+        "package": "mingw-w64-x86_64-freetype",
+        "version": "2.15.0-1",
+        "filename": "mingw-w64-x86_64-freetype-2.15.0-1-any.pkg.tar.zst",
+        "sha256": "426bd4e0e979118682be881ace475ef4d3ff1668084ac796350fb7e0504b82ef"
+      },
+      {
+        "package": "mingw-w64-x86_64-gettext-runtime",
+        "version": "1.0-1",
+        "filename": "mingw-w64-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+        "sha256": "be68d7f260633284b910c588c6d82ee304a81c8817a686d2cd9df83f872c27af"
+      },
+      {
+        "package": "mingw-w64-x86_64-glib2",
+        "version": "2.90.1-1",
+        "filename": "mingw-w64-x86_64-glib2-2.90.1-1-any.pkg.tar.zst",
+        "sha256": "152ba3b2cfb35feebc0fcb690889b16a6f0c2b89ced52e65aea45d089f86d219"
+      },
+      {
+        "package": "mingw-w64-x86_64-graphite2",
+        "version": "1.3.15-1",
+        "filename": "mingw-w64-x86_64-graphite2-1.3.15-1-any.pkg.tar.zst",
+        "sha256": "6ad20d6c16e559f7c4b06fe71248e1201c7edf494d04e5721ed7f9b3f7fd1f74"
+      },
+      {
+        "package": "mingw-w64-x86_64-harfbuzz",
+        "version": "15.2.0-1",
+        "filename": "mingw-w64-x86_64-harfbuzz-15.2.0-1-any.pkg.tar.zst",
+        "sha256": "16690e14ac19d048cc2c13b9b44b13c4343f2625c9a522c5ddbf7482f848fac6"
+      },
+      {
+        "package": "mingw-w64-x86_64-jbigkit",
+        "version": "2.1-6",
+        "filename": "mingw-w64-x86_64-jbigkit-2.1-6-any.pkg.tar.zst",
+        "sha256": "3db9e32abca5d208920a096e5ae01952f2d8a361780428b9646b6da6750f7321"
+      },
+      {
+        "package": "mingw-w64-x86_64-lerc",
+        "version": "4.1.1-1",
+        "filename": "mingw-w64-x86_64-lerc-4.1.1-1-any.pkg.tar.zst",
+        "sha256": "5bc170650bc02812a7c674a5f7b8ff2781b4bfa259ab2da2264c3008e2a04c72"
+      },
+      {
+        "package": "mingw-w64-x86_64-libdeflate",
+        "version": "1.26-1",
+        "filename": "mingw-w64-x86_64-libdeflate-1.26-1-any.pkg.tar.zst",
+        "sha256": "aa0d9b5e2d0413d5e01745a48ef0c8fa293172d48c13f87b61ada627ab7407ad"
+      },
+      {
+        "package": "mingw-w64-x86_64-libgcc",
+        "version": "16.2.0-7",
+        "filename": "mingw-w64-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst",
+        "sha256": "6d1311b397ba33be542fd46bae3de60338bfd967e95e221847f01269e98983b8"
+      },
+      {
+        "package": "mingw-w64-x86_64-libgfortran",
+        "version": "16.2.0-7",
+        "filename": "mingw-w64-x86_64-libgfortran-16.2.0-7-any.pkg.tar.zst",
+        "sha256": "983ff313b84dc53d903d7f62d8bf56f5b4f045ac8d3aa3470b26d29578e8625d"
+      },
+      {
+        "package": "mingw-w64-x86_64-libgomp",
+        "version": "16.2.0-7",
+        "filename": "mingw-w64-x86_64-libgomp-16.2.0-7-any.pkg.tar.zst",
+        "sha256": "4c5b9fdf1bb8ca44d7563498b90680af113de0682c54d6817b37aac083d30eaf"
+      },
+      {
+        "package": "mingw-w64-x86_64-libiconv",
+        "version": "1.19.1-1",
+        "filename": "mingw-w64-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst",
+        "sha256": "50e915aa36fdbe6c84acc8954e939275609ba051cdb4eeeff3884453c28efde0"
+      },
+      {
+        "package": "mingw-w64-x86_64-libjpeg-turbo",
+        "version": "3.2.1-1",
+        "filename": "mingw-w64-x86_64-libjpeg-turbo-3.2.1-1-any.pkg.tar.zst",
+        "sha256": "26474b95df3cb70abae8c74653d0ab0eb7ae22eeb2c2342c0d54313998a96b04"
+      },
+      {
+        "package": "mingw-w64-x86_64-libogg",
+        "version": "1.3.6-1",
+        "filename": "mingw-w64-x86_64-libogg-1.3.6-1-any.pkg.tar.zst",
+        "sha256": "7ef9ec16403e1489a37c3a5ce58b083408ba694c6882e673639e2250df98bb8b"
+      },
+      {
+        "package": "mingw-w64-x86_64-libpng",
+        "version": "1.6.59-2",
+        "filename": "mingw-w64-x86_64-libpng-1.6.59-2-any.pkg.tar.zst",
+        "sha256": "8cf4e17ed9f592d23a5d1f1f8875c6a8da42eaf7772a997908565e94131cfc20"
+      },
+      {
+        "package": "mingw-w64-x86_64-libquadmath",
+        "version": "16.2.0-7",
+        "filename": "mingw-w64-x86_64-libquadmath-16.2.0-7-any.pkg.tar.zst",
+        "sha256": "3f01a34d40f535a38164660b93feeed7acbd5b481ad9246b85a9af28c5e11a81"
+      },
+      {
+        "package": "mingw-w64-x86_64-libstdc++",
+        "version": "16.2.0-7",
+        "filename": "mingw-w64-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst",
+        "sha256": "578db695632bdb5bafd716958c4caa62560f3de2633680b258ae6f684201276d"
+      },
+      {
+        "package": "mingw-w64-x86_64-libtheora",
+        "version": "1.2.0-2",
+        "filename": "mingw-w64-x86_64-libtheora-1.2.0-2-any.pkg.tar.zst",
+        "sha256": "447a0474ea341dc8ab5ec5a39e1a78033ce824f7dfe0daaa9181b96d49678ad5"
+      },
+      {
+        "package": "mingw-w64-x86_64-libtiff",
+        "version": "4.7.2-2",
+        "filename": "mingw-w64-x86_64-libtiff-4.7.2-2-any.pkg.tar.zst",
+        "sha256": "e330307e569ea912f6911d6ceae994d96ac68c27b4860c1f805ce9078439786c"
+      },
+      {
+        "package": "mingw-w64-x86_64-libwebp",
+        "version": "1.6.0-1",
+        "filename": "mingw-w64-x86_64-libwebp-1.6.0-1-any.pkg.tar.zst",
+        "sha256": "360b1690d41eb497dfe50526460a2424600a6a806cbb76c5b0fec9f14623ac59"
+      },
+      {
+        "package": "mingw-w64-x86_64-libwinpthread",
+        "version": "14.0.0.r598.ge3d18511f-1",
+        "filename": "mingw-w64-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+        "sha256": "942a62a3ecafbb4f5a80016685a0e3002a8de903012eed49c213e4f5b693668a"
+      },
+      {
+        "package": "mingw-w64-x86_64-lz4",
+        "version": "1.11.1-2",
+        "filename": "mingw-w64-x86_64-lz4-1.11.1-2-any.pkg.tar.zst",
+        "sha256": "95df600c6f39d484c3179b6f539303261aab862ca56b2fa620a1dc3d036790d0"
+      },
+      {
+        "package": "mingw-w64-x86_64-openblas",
+        "version": "0.3.34-1",
+        "filename": "mingw-w64-x86_64-openblas-0.3.34-1-any.pkg.tar.zst",
+        "sha256": "cac7623e6b0f07a7ad72fa2e6d4e346e9025fc14d0ccb68d0b79a50765f05e88"
+      },
+      {
+        "package": "mingw-w64-x86_64-pcre2",
+        "version": "10.49-2",
+        "filename": "mingw-w64-x86_64-pcre2-10.49-2-any.pkg.tar.zst",
+        "sha256": "60211e4d11e0a891f9a55d8bbe8702c4cddace3a68967ac8eb82f1cffdcfca5f"
+      },
+      {
+        "package": "mingw-w64-x86_64-pugixml",
+        "version": "1.16-1",
+        "filename": "mingw-w64-x86_64-pugixml-1.16-1-any.pkg.tar.zst",
+        "sha256": "2b30c4968142f2db17fde107766f155ac52d5243322469bceca5052027f88099"
+      },
+      {
+        "package": "mingw-w64-x86_64-tbb",
+        "version": "2023.1.0-1",
+        "filename": "mingw-w64-x86_64-tbb-2023.1.0-1-any.pkg.tar.zst",
+        "sha256": "4ca257f4f8fe16d672f8e9416773992cd1b5bc36b38a662a5c2a9b08d97096d9"
+      },
+      {
+        "package": "mingw-w64-x86_64-vtk",
+        "version": "9.6.2-11",
+        "filename": "mingw-w64-x86_64-vtk-9.6.2-11-any.pkg.tar.zst",
+        "sha256": "3950e12d69c5f197b86cfc68aca7e337ab5a16a61ef37847ccbdcbf826f863a7"
+      },
+      {
+        "package": "mingw-w64-x86_64-xz",
+        "version": "5.8.4-1",
+        "filename": "mingw-w64-x86_64-xz-5.8.4-1-any.pkg.tar.zst",
+        "sha256": "2de0f26da60b7ff7aa192a226330d7de6b1099cb9b9f9de4145affb80146bbc8"
+      },
+      {
+        "package": "mingw-w64-x86_64-zlib",
+        "version": "1.4-2",
+        "filename": "mingw-w64-x86_64-zlib-1.4-2-any.pkg.tar.zst",
+        "sha256": "2a065fb3311d6c08bd2c7431a092b912ade08a83954474e06ea4eb0479d908cd"
+      },
+      {
+        "package": "mingw-w64-x86_64-zstd",
+        "version": "1.5.7-2",
+        "filename": "mingw-w64-x86_64-zstd-1.5.7-2-any.pkg.tar.zst",
+        "sha256": "1add6705b344664f6aca108c85f79ab5bdd9e1162662bb06a4cf40a34f6e0907"
+      }
+    ],
+    "built_from_source": [
+      {
+        "name": "fltk",
+        "version": "1.4.5",
+        "url": "https://github.com/fltk/fltk/releases/download/release-1.4.5/fltk-1.4.5-source.tar.gz",
+        "sha256": "eede1fb2b8e9c2e581e77082e15252145855c79aad30070ee3b24aabe2f926f1"
+      },
+      {
+        "name": "armadillo",
+        "version": "10.8.2",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/armadillo/armadillo_10.8.2+dfsg.orig.tar.xz",
+        "sha256": "d1d7c236669498d550f9541a1e4b0da440deaf9389edf06f95a8cbf149aaf035"
+      }
+    ],
+    "upstream_license_texts": [
+      {
+        "package": "mingw-w64-x86_64-libtheora",
+        "url": "https://raw.githubusercontent.com/xiph/theora/v1.2.0/COPYING",
+        "filename": "libtheora-COPYING",
+        "sha256": "8417fad7da775735564e209484a2e011e0fa201e94f01fdbee6e4977e478e6fc"
+      },
+      {
+        "package": "mingw-w64-x86_64-lz4",
+        "url": "https://raw.githubusercontent.com/lz4/lz4/v1.11.1/lib/LICENSE",
+        "filename": "lz4-LICENSE",
+        "sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c"
+      }
+    ]
+  }
+}
