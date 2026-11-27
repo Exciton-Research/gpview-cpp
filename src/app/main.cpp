@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 ******************************************************************************/
 #ifdef GPVIEW_WITH_GUI
 #include "header.h"
+#include <FL/x.H>
 #include "AllGPViewFunc.h"
 #include "MainGUI.h"
 #include "CubeSetting.h"
