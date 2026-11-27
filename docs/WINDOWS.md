@@ -6,6 +6,24 @@ The checked toolchain uses MinGW-w64 GCC 10, VTK 9.6.2, FLTK 1.4.5, upstream Arm
 
 Use a consistent Windows dependency SDK. The prebuilt MSYS2 Armadillo configuration inspected during verification selected 64-bit BLAS integers with its wrapper, which Armadillo explicitly reports as unsupported. The verified build uses a separately configured upstream 10.8.2 wrapper. The linear algebra test rejects this incompatible wrapper configuration and checks real and complex multiplication, eigenproblems, linear solving, and SVD against fixed references and residuals.
 
+## Reproduce the Wine-tested preview on Linux
+
+The local builder pins 66 Windows SDK packages and the FLTK/Armadillo source archives by SHA-256 in `packaging/windows/dependencies.lock.json`. It builds the upstream Armadillo wrapper separately, checks all source tests, collects only required DLLs and their notices, runs the relocated-package checks, and writes the preview ZIP and checksums. Missing license texts in the LZ4 and Theora packages are supplied from their pinned upstream releases and verified by hash.
+
+```sh
+docker build -t gpview-windows-builder packaging/windows
+mkdir -p dist/windows
+docker run --rm -v "$PWD:/src:ro" -v "$PWD/dist/windows:/out" gpview-windows-builder
+```
+
+With the tools from that Dockerfile already installed, run the same recipe directly:
+
+```sh
+python3 tools/build-windows-cross.py --work-dir /tmp/gpview-windows-build
+```
+
+Commit source changes first. `--allow-dirty` is available for development packages and records that status in the manifest. The Wine checks establish the executable's behavior in that environment; native Windows testing is a separate verification step.
+
 ## Native build
 
 From a Windows developer terminal, with the Windows dependency prefixes available:

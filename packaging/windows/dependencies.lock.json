@@ -1,0 +1,429 @@
+{
+  "repository": "https://repo.msys2.org/mingw/mingw64/",
+  "packages": [
+    {
+      "package": "mingw-w64-x86_64-armadillo",
+      "version": "15.8.0-1",
+      "filename": "mingw-w64-x86_64-armadillo-15.8.0-1-any.pkg.tar.zst",
+      "sha256": "b266fc08f2e5d63dc9b7938f70395517c8bd234a96bea211d5b5130edb21092f"
+    },
+    {
+      "package": "mingw-w64-x86_64-arpack",
+      "version": "3.9.1-9",
+      "filename": "mingw-w64-x86_64-arpack-3.9.1-9-any.pkg.tar.zst",
+      "sha256": "2a2fd199b4fe07de3a19a750f7176d2e078c9324260e875fc22fd36c51dd08e2"
+    },
+    {
+      "package": "mingw-w64-x86_64-brotli",
+      "version": "1.2.1-1",
+      "filename": "mingw-w64-x86_64-brotli-1.2.1-1-any.pkg.tar.zst",
+      "sha256": "3163fae24021624b49d3372a6a7fe05c0f3e01b301e65fcbcb3a95557019fb2d"
+    },
+    {
+      "package": "mingw-w64-x86_64-bzip2",
+      "version": "1.0.8-4",
+      "filename": "mingw-w64-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+      "sha256": "123768f30ae14ba654a6feb70f8526146a331bc85f831a91a549ffb3f6cbffc7"
+    },
+    {
+      "package": "mingw-w64-x86_64-cc-libs",
+      "version": "16.2.0-7",
+      "filename": "mingw-w64-x86_64-cc-libs-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "3d9d4492e35157087ab0db79b2aa0610909d5f6e18bfdc1035dd4a24544cc577"
+    },
+    {
+      "package": "mingw-w64-x86_64-double-conversion",
+      "version": "3.4.0-1",
+      "filename": "mingw-w64-x86_64-double-conversion-3.4.0-1-any.pkg.tar.zst",
+      "sha256": "ae3a1df8920ecf4965e72419eb101f0a8807fb9b06d57326d6c5a4986fc5acc2"
+    },
+    {
+      "package": "mingw-w64-x86_64-eigen3",
+      "version": "5.0.1-1",
+      "filename": "mingw-w64-x86_64-eigen3-5.0.1-1-any.pkg.tar.zst",
+      "sha256": "ebbd3616d00daae155cddcc3936d92a12ad345bdf2f0da93c8eff90602feef82"
+    },
+    {
+      "package": "mingw-w64-x86_64-expat",
+      "version": "2.10.0-1",
+      "filename": "mingw-w64-x86_64-expat-2.10.0-1-any.pkg.tar.zst",
+      "sha256": "5db410fd909aa6b25e063d720ed36211efaf2de6c39a9e984cf0f494a4f573d3"
+    },
+    {
+      "package": "mingw-w64-x86_64-fast_float",
+      "version": "8.3.3-1",
+      "filename": "mingw-w64-x86_64-fast_float-8.3.3-1-any.pkg.tar.zst",
+      "sha256": "d0fecde8860fdb647bde00d9a92026d4befcd1ca41ef8a3f3cc8af4c6f10e6a9"
+    },
+    {
+      "package": "mingw-w64-x86_64-fmt",
+      "version": "12.2.1-1",
+      "filename": "mingw-w64-x86_64-fmt-12.2.1-1-any.pkg.tar.zst",
+      "sha256": "0fdbfdc2760a3e36363e48f6125075e65b036284a500a09e11582ee94046a6e9"
+    },
+    {
+      "package": "mingw-w64-x86_64-freetype",
+      "version": "2.15.0-1",
+      "filename": "mingw-w64-x86_64-freetype-2.15.0-1-any.pkg.tar.zst",
+      "sha256": "426bd4e0e979118682be881ace475ef4d3ff1668084ac796350fb7e0504b82ef"
+    },
+    {
+      "package": "mingw-w64-x86_64-gettext-runtime",
+      "version": "1.0-1",
+      "filename": "mingw-w64-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+      "sha256": "be68d7f260633284b910c588c6d82ee304a81c8817a686d2cd9df83f872c27af"
+    },
+    {
+      "package": "mingw-w64-x86_64-giflib",
+      "version": "6.1.3-1",
+      "filename": "mingw-w64-x86_64-giflib-6.1.3-1-any.pkg.tar.zst",
+      "sha256": "bfa540ab9892bbc5161e3f81fcfb0ca71f44bd2e00478b5df79f899825c523f5"
+    },
+    {
+      "package": "mingw-w64-x86_64-glew",
+      "version": "2.3.1-4",
+      "filename": "mingw-w64-x86_64-glew-2.3.1-4-any.pkg.tar.zst",
+      "sha256": "76de8e4e0277fd06837a7de1d01167b26e334056908a3a1f4374df7e4b5f23db"
+    },
+    {
+      "package": "mingw-w64-x86_64-glib2",
+      "version": "2.90.1-1",
+      "filename": "mingw-w64-x86_64-glib2-2.90.1-1-any.pkg.tar.zst",
+      "sha256": "152ba3b2cfb35feebc0fcb690889b16a6f0c2b89ced52e65aea45d089f86d219"
+    },
+    {
+      "package": "mingw-w64-x86_64-graphite2",
+      "version": "1.3.15-1",
+      "filename": "mingw-w64-x86_64-graphite2-1.3.15-1-any.pkg.tar.zst",
+      "sha256": "6ad20d6c16e559f7c4b06fe71248e1201c7edf494d04e5721ed7f9b3f7fd1f74"
+    },
+    {
+      "package": "mingw-w64-x86_64-harfbuzz",
+      "version": "15.2.0-1",
+      "filename": "mingw-w64-x86_64-harfbuzz-15.2.0-1-any.pkg.tar.zst",
+      "sha256": "16690e14ac19d048cc2c13b9b44b13c4343f2625c9a522c5ddbf7482f848fac6"
+    },
+    {
+      "package": "mingw-w64-x86_64-hwloc",
+      "version": "2.16.0-1",
+      "filename": "mingw-w64-x86_64-hwloc-2.16.0-1-any.pkg.tar.zst",
+      "sha256": "fd6939c0df7256bbce924b72a2e75bde928a43b24ac7856bd33d2a6786bb22d8"
+    },
+    {
+      "package": "mingw-w64-x86_64-jbigkit",
+      "version": "2.1-6",
+      "filename": "mingw-w64-x86_64-jbigkit-2.1-6-any.pkg.tar.zst",
+      "sha256": "3db9e32abca5d208920a096e5ae01952f2d8a361780428b9646b6da6750f7321"
+    },
+    {
+      "package": "mingw-w64-x86_64-jsoncpp",
+      "version": "1.9.8-1",
+      "filename": "mingw-w64-x86_64-jsoncpp-1.9.8-1-any.pkg.tar.zst",
+      "sha256": "514966580bb44ae31a1a3fcfa218c9dbf0f5a14e80830c1ae62f6564ff7c7bdc"
+    },
+    {
+      "package": "mingw-w64-x86_64-lerc",
+      "version": "4.1.1-1",
+      "filename": "mingw-w64-x86_64-lerc-4.1.1-1-any.pkg.tar.zst",
+      "sha256": "5bc170650bc02812a7c674a5f7b8ff2781b4bfa259ab2da2264c3008e2a04c72"
+    },
+    {
+      "package": "mingw-w64-x86_64-libarchive",
+      "version": "3.8.11-3",
+      "filename": "mingw-w64-x86_64-libarchive-3.8.11-3-any.pkg.tar.zst",
+      "sha256": "72ffd8ccd4e55ece25799be463cc08b25780d76d7884c596f49b6dc67eca1960"
+    },
+    {
+      "package": "mingw-w64-x86_64-libb2",
+      "version": "0.98.1-3",
+      "filename": "mingw-w64-x86_64-libb2-0.98.1-3-any.pkg.tar.zst",
+      "sha256": "3c898f08c5f19e25dc6d7e39aa36b6f323141f0e62c5c50f089cd3f89711854c"
+    },
+    {
+      "package": "mingw-w64-x86_64-libdeflate",
+      "version": "1.26-1",
+      "filename": "mingw-w64-x86_64-libdeflate-1.26-1-any.pkg.tar.zst",
+      "sha256": "aa0d9b5e2d0413d5e01745a48ef0c8fa293172d48c13f87b61ada627ab7407ad"
+    },
+    {
+      "package": "mingw-w64-x86_64-libffi",
+      "version": "3.8.1-1",
+      "filename": "mingw-w64-x86_64-libffi-3.8.1-1-any.pkg.tar.zst",
+      "sha256": "92ba29c4a632a01affff6cb48617bcb62d65c02bfe6df2ed27fb087a9ba51de3"
+    },
+    {
+      "package": "mingw-w64-x86_64-libgcc",
+      "version": "16.2.0-7",
+      "filename": "mingw-w64-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "6d1311b397ba33be542fd46bae3de60338bfd967e95e221847f01269e98983b8"
+    },
+    {
+      "package": "mingw-w64-x86_64-libgfortran",
+      "version": "16.2.0-7",
+      "filename": "mingw-w64-x86_64-libgfortran-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "983ff313b84dc53d903d7f62d8bf56f5b4f045ac8d3aa3470b26d29578e8625d"
+    },
+    {
+      "package": "mingw-w64-x86_64-libgomp",
+      "version": "16.2.0-7",
+      "filename": "mingw-w64-x86_64-libgomp-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "4c5b9fdf1bb8ca44d7563498b90680af113de0682c54d6817b37aac083d30eaf"
+    },
+    {
+      "package": "mingw-w64-x86_64-libharu",
+      "version": "2.4.6-1",
+      "filename": "mingw-w64-x86_64-libharu-2.4.6-1-any.pkg.tar.zst",
+      "sha256": "2bf2cd558799fc35afc6693edeb668b463bb3ff773a6495a4ad3198b50ec08bf"
+    },
+    {
+      "package": "mingw-w64-x86_64-libiconv",
+      "version": "1.19.1-1",
+      "filename": "mingw-w64-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst",
+      "sha256": "50e915aa36fdbe6c84acc8954e939275609ba051cdb4eeeff3884453c28efde0"
+    },
+    {
+      "package": "mingw-w64-x86_64-libjpeg-turbo",
+      "version": "3.2.1-1",
+      "filename": "mingw-w64-x86_64-libjpeg-turbo-3.2.1-1-any.pkg.tar.zst",
+      "sha256": "26474b95df3cb70abae8c74653d0ab0eb7ae22eeb2c2342c0d54313998a96b04"
+    },
+    {
+      "package": "mingw-w64-x86_64-libltdl",
+      "version": "2.6.2-1",
+      "filename": "mingw-w64-x86_64-libltdl-2.6.2-1-any.pkg.tar.zst",
+      "sha256": "e13f9ddcb2c6df9cf095d46fd2d6b5d7c3b242fb343c33af6fbe9855b2ca0aa2"
+    },
+    {
+      "package": "mingw-w64-x86_64-libogg",
+      "version": "1.3.6-1",
+      "filename": "mingw-w64-x86_64-libogg-1.3.6-1-any.pkg.tar.zst",
+      "sha256": "7ef9ec16403e1489a37c3a5ce58b083408ba694c6882e673639e2250df98bb8b"
+    },
+    {
+      "package": "mingw-w64-x86_64-libpng",
+      "version": "1.6.59-2",
+      "filename": "mingw-w64-x86_64-libpng-1.6.59-2-any.pkg.tar.zst",
+      "sha256": "8cf4e17ed9f592d23a5d1f1f8875c6a8da42eaf7772a997908565e94131cfc20"
+    },
+    {
+      "package": "mingw-w64-x86_64-libquadmath",
+      "version": "16.2.0-7",
+      "filename": "mingw-w64-x86_64-libquadmath-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "3f01a34d40f535a38164660b93feeed7acbd5b481ad9246b85a9af28c5e11a81"
+    },
+    {
+      "package": "mingw-w64-x86_64-libstdc++",
+      "version": "16.2.0-7",
+      "filename": "mingw-w64-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "578db695632bdb5bafd716958c4caa62560f3de2633680b258ae6f684201276d"
+    },
+    {
+      "package": "mingw-w64-x86_64-libsystre",
+      "version": "1.0.2-3",
+      "filename": "mingw-w64-x86_64-libsystre-1.0.2-3-any.pkg.tar.zst",
+      "sha256": "ea20a54127fe2a606ef0f2bef62b1abef77710840b661b832a933b4020bfe316"
+    },
+    {
+      "package": "mingw-w64-x86_64-libtheora",
+      "version": "1.2.0-2",
+      "filename": "mingw-w64-x86_64-libtheora-1.2.0-2-any.pkg.tar.zst",
+      "sha256": "447a0474ea341dc8ab5ec5a39e1a78033ce824f7dfe0daaa9181b96d49678ad5"
+    },
+    {
+      "package": "mingw-w64-x86_64-libtiff",
+      "version": "4.7.2-2",
+      "filename": "mingw-w64-x86_64-libtiff-4.7.2-2-any.pkg.tar.zst",
+      "sha256": "e330307e569ea912f6911d6ceae994d96ac68c27b4860c1f805ce9078439786c"
+    },
+    {
+      "package": "mingw-w64-x86_64-libtre",
+      "version": "0.9.0-2",
+      "filename": "mingw-w64-x86_64-libtre-0.9.0-2-any.pkg.tar.zst",
+      "sha256": "c4051508d063258e1e02dd29615edb7d73c5c5f582ae42795fdd92e7ddce506b"
+    },
+    {
+      "package": "mingw-w64-x86_64-libvorbis",
+      "version": "1.3.7-3",
+      "filename": "mingw-w64-x86_64-libvorbis-1.3.7-3-any.pkg.tar.zst",
+      "sha256": "3d68dc3ccb32f0ea230a4bbc19c8fd440893058437c49864c4e26b12d6cb078a"
+    },
+    {
+      "package": "mingw-w64-x86_64-libwebp",
+      "version": "1.6.0-1",
+      "filename": "mingw-w64-x86_64-libwebp-1.6.0-1-any.pkg.tar.zst",
+      "sha256": "360b1690d41eb497dfe50526460a2424600a6a806cbb76c5b0fec9f14623ac59"
+    },
+    {
+      "package": "mingw-w64-x86_64-libwinpthread",
+      "version": "14.0.0.r598.ge3d18511f-1",
+      "filename": "mingw-w64-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+      "sha256": "942a62a3ecafbb4f5a80016685a0e3002a8de903012eed49c213e4f5b693668a"
+    },
+    {
+      "package": "mingw-w64-x86_64-lz4",
+      "version": "1.11.1-2",
+      "filename": "mingw-w64-x86_64-lz4-1.11.1-2-any.pkg.tar.zst",
+      "sha256": "95df600c6f39d484c3179b6f539303261aab862ca56b2fa620a1dc3d036790d0"
+    },
+    {
+      "package": "mingw-w64-x86_64-mpdecimal",
+      "version": "4.0.1-3",
+      "filename": "mingw-w64-x86_64-mpdecimal-4.0.1-3-any.pkg.tar.zst",
+      "sha256": "8da7e7f78434f188664c4d2779c03ea7a80f7f5837a115834ab734b352a613e5"
+    },
+    {
+      "package": "mingw-w64-x86_64-ncurses",
+      "version": "6.6-5",
+      "filename": "mingw-w64-x86_64-ncurses-6.6-5-any.pkg.tar.zst",
+      "sha256": "e5fe94f481b71cf2cdb9220470480954c619ede961c89fc9d2108d992f40e1d6"
+    },
+    {
+      "package": "mingw-w64-x86_64-nlohmann-json",
+      "version": "3.12.0-1",
+      "filename": "mingw-w64-x86_64-nlohmann-json-3.12.0-1-any.pkg.tar.zst",
+      "sha256": "c548d92ee3aa4b9d5fec37ca41d75ab49618cc22e9b40207d3653d5aa61df6df"
+    },
+    {
+      "package": "mingw-w64-x86_64-openblas",
+      "version": "0.3.34-1",
+      "filename": "mingw-w64-x86_64-openblas-0.3.34-1-any.pkg.tar.zst",
+      "sha256": "cac7623e6b0f07a7ad72fa2e6d4e346e9025fc14d0ccb68d0b79a50765f05e88"
+    },
+    {
+      "package": "mingw-w64-x86_64-openssl",
+      "version": "4.1.0-1",
+      "filename": "mingw-w64-x86_64-openssl-4.1.0-1-any.pkg.tar.zst",
+      "sha256": "d23a605bd7543ea1143324fd70f4db40d26b588321c6e4e8cdcadf9d15998daf"
+    },
+    {
+      "package": "mingw-w64-x86_64-openxr-sdk",
+      "version": "1.1.62-1",
+      "filename": "mingw-w64-x86_64-openxr-sdk-1.1.62-1-any.pkg.tar.zst",
+      "sha256": "b8d663a27dc91ad5fd5918e0f8acdd3509d63aab2bd26389328c66ffeaabad7b"
+    },
+    {
+      "package": "mingw-w64-x86_64-pcre2",
+      "version": "10.49-2",
+      "filename": "mingw-w64-x86_64-pcre2-10.49-2-any.pkg.tar.zst",
+      "sha256": "60211e4d11e0a891f9a55d8bbe8702c4cddace3a68967ac8eb82f1cffdcfca5f"
+    },
+    {
+      "package": "mingw-w64-x86_64-pugixml",
+      "version": "1.16-1",
+      "filename": "mingw-w64-x86_64-pugixml-1.16-1-any.pkg.tar.zst",
+      "sha256": "2b30c4968142f2db17fde107766f155ac52d5243322469bceca5052027f88099"
+    },
+    {
+      "package": "mingw-w64-x86_64-python",
+      "version": "3.14.10-4",
+      "filename": "mingw-w64-x86_64-python-3.14.10-4-any.pkg.tar.zst",
+      "sha256": "aee40790d3c0a0c8afddaf84ed35eb44149c4e2b26834bb4d09434eca12154ea"
+    },
+    {
+      "package": "mingw-w64-x86_64-python-packaging",
+      "version": "26.3-1",
+      "filename": "mingw-w64-x86_64-python-packaging-26.3-1-any.pkg.tar.zst",
+      "sha256": "69e6eff5c623ebd1cc3cfca13d8bbc6c70b0ca1dfbc3704b251478a30a25b20e"
+    },
+    {
+      "package": "mingw-w64-x86_64-sqlite",
+      "version": "3.54.1-2",
+      "filename": "mingw-w64-x86_64-sqlite-3.54.1-2-any.pkg.tar.zst",
+      "sha256": "24e84a64427b44c94407873d53b6c98613682225c46696c0c5dbb5d9a1924182"
+    },
+    {
+      "package": "mingw-w64-x86_64-superlu",
+      "version": "7.0.1-1",
+      "filename": "mingw-w64-x86_64-superlu-7.0.1-1-any.pkg.tar.zst",
+      "sha256": "7666c28de5f62ee4dc6a8355c38c6d7176045f13ce22b5ff74a321be01b578ce"
+    },
+    {
+      "package": "mingw-w64-x86_64-tbb",
+      "version": "2023.1.0-1",
+      "filename": "mingw-w64-x86_64-tbb-2023.1.0-1-any.pkg.tar.zst",
+      "sha256": "4ca257f4f8fe16d672f8e9416773992cd1b5bc36b38a662a5c2a9b08d97096d9"
+    },
+    {
+      "package": "mingw-w64-x86_64-tcl",
+      "version": "8.6.18-1",
+      "filename": "mingw-w64-x86_64-tcl-8.6.18-1-any.pkg.tar.zst",
+      "sha256": "d95289300fd8e16bd5cb241b9928a256695aeebeca2885deef3326cd4a4d5ba8"
+    },
+    {
+      "package": "mingw-w64-x86_64-tk",
+      "version": "8.6.18-1",
+      "filename": "mingw-w64-x86_64-tk-8.6.18-1-any.pkg.tar.zst",
+      "sha256": "42aa79962e1679dd55e93f79a25dc1e50c7235f143ab501b3ec68debd0d32a3e"
+    },
+    {
+      "package": "mingw-w64-x86_64-tzdata",
+      "version": "2026f-1",
+      "filename": "mingw-w64-x86_64-tzdata-2026f-1-any.pkg.tar.zst",
+      "sha256": "ee33831fd41045555220d250a816a2a3a57116f8b1fb7f574bf3db7079299da2"
+    },
+    {
+      "package": "mingw-w64-x86_64-utf8cpp",
+      "version": "4.2.1-1",
+      "filename": "mingw-w64-x86_64-utf8cpp-4.2.1-1-any.pkg.tar.zst",
+      "sha256": "83a16a22dd36fce04cb752f8b1ec0dd86c75117e3256d7b77756968adef76790"
+    },
+    {
+      "package": "mingw-w64-x86_64-vtk",
+      "version": "9.6.2-11",
+      "filename": "mingw-w64-x86_64-vtk-9.6.2-11-any.pkg.tar.zst",
+      "sha256": "3950e12d69c5f197b86cfc68aca7e337ab5a16a61ef37847ccbdcbf826f863a7"
+    },
+    {
+      "package": "mingw-w64-x86_64-wineditline",
+      "version": "2.208-1",
+      "filename": "mingw-w64-x86_64-wineditline-2.208-1-any.pkg.tar.zst",
+      "sha256": "dfe7fab66632eececc73d84053eae2be8dd2146ecefe0fc2133277706084d7ea"
+    },
+    {
+      "package": "mingw-w64-x86_64-xz",
+      "version": "5.8.4-1",
+      "filename": "mingw-w64-x86_64-xz-5.8.4-1-any.pkg.tar.zst",
+      "sha256": "2de0f26da60b7ff7aa192a226330d7de6b1099cb9b9f9de4145affb80146bbc8"
+    },
+    {
+      "package": "mingw-w64-x86_64-zlib",
+      "version": "1.4-2",
+      "filename": "mingw-w64-x86_64-zlib-1.4-2-any.pkg.tar.zst",
+      "sha256": "2a065fb3311d6c08bd2c7431a092b912ade08a83954474e06ea4eb0479d908cd"
+    },
+    {
+      "package": "mingw-w64-x86_64-zstd",
+      "version": "1.5.7-2",
+      "filename": "mingw-w64-x86_64-zstd-1.5.7-2-any.pkg.tar.zst",
+      "sha256": "1add6705b344664f6aca108c85f79ab5bdd9e1162662bb06a4cf40a34f6e0907"
+    }
+  ],
+  "sources": [
+    {
+      "name": "fltk",
+      "version": "1.4.5",
+      "url": "https://github.com/fltk/fltk/releases/download/release-1.4.5/fltk-1.4.5-source.tar.gz",
+      "sha256": "eede1fb2b8e9c2e581e77082e15252145855c79aad30070ee3b24aabe2f926f1"
+    },
+    {
+      "name": "armadillo",
+      "version": "10.8.2",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/armadillo/armadillo_10.8.2+dfsg.orig.tar.xz",
+      "sha256": "d1d7c236669498d550f9541a1e4b0da440deaf9389edf06f95a8cbf149aaf035"
+    }
+  ],
+  "license_overrides": [
+    {
+      "package": "mingw-w64-x86_64-libtheora",
+      "url": "https://raw.githubusercontent.com/xiph/theora/v1.2.0/COPYING",
+      "filename": "libtheora-COPYING",
+      "sha256": "8417fad7da775735564e209484a2e011e0fa201e94f01fdbee6e4977e478e6fc"
+    },
+    {
+      "package": "mingw-w64-x86_64-lz4",
+      "url": "https://raw.githubusercontent.com/lz4/lz4/v1.11.1/lib/LICENSE",
+      "filename": "lz4-LICENSE",
+      "sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c"
+    }
+  ]
+}

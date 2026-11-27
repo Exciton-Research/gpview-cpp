@@ -73,7 +73,7 @@ Executables install under `bin/`, and dynamics tables under `share/gpview/dynami
 
 ## Verification
 
-The combined build registers seven CTest checks: scalar cube regression, desktop usage and version, PNG/JPEG movie export, workflow parameter validation, dynamics usage, and invalid dynamics invocation. The cube check exercises scaling, squaring, addition, subtraction, geometry, and grid orientation using fixed synthetic values. The numerical calculation implementations are preserved.
+The combined build registers eight CTest checks: BLAS/LAPACK dependency regression, scalar cube regression, desktop usage and version, PNG/JPEG movie export, workflow parameter validation, dynamics usage, and invalid dynamics invocation. The cube check exercises scaling, squaring, addition, subtraction, geometry, and grid orientation using fixed synthetic values. The numerical calculation implementations are preserved.
 
 The desktop smoke command initializes the controls, renders a synthetic water molecule, pumps both event queues, optionally writes a PNG, and exits:
 
@@ -103,3 +103,7 @@ open build-macos/src/GPView.app
 ```
 
 This developer bundle uses Homebrew libraries. Use the [macOS release script](RELEASING.md#macos) to collect runtime dependencies into a distributable bundle. Build separately for Apple Silicon and Intel, with matching dependency architectures. A native Mac and a graphical login session are needed for verification.
+
+## Windows
+
+The Windows x86-64 cross build and Wine runtime checks are documented in [Windows build and packaging](WINDOWS.md). Native Windows verification remains pending.

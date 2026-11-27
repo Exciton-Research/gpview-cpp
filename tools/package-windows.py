@@ -74,13 +74,19 @@ def main():
     if configured_source != SOURCE:
         parser.error('The build directory must be configured from this source checkout.')
     version = re.search(r'^CMAKE_PROJECT_VERSION:STATIC=(.+)$', cache, re.M)[1]
+    compiler_files = sorted(build.glob('CMakeFiles/*/CMakeCXXCompiler.cmake'))
+    if not compiler_files:
+        parser.error('The build directory is missing CMake compiler information.')
+    compiler_information = compiler_files[-1].read_text()
+    compiler = re.search(r'set\(CMAKE_CXX_COMPILER "([^"]+)"\)', compiler_information)[1]
+    compiler_version = re.search(r'set\(CMAKE_CXX_COMPILER_VERSION "([^"]+)"\)', compiler_information)[1]
     run('cmake', '--build', build, '--config', 'Release', '--parallel', '2')
     # CTest uses the configured emulator for cross builds. A dependency PATH is
     # needed here; the relocated-package verifier below clears it afterwards.
     test_environment = os.environ.copy()
     if platform.system() == 'Windows':
         test_environment['PATH'] = os.pathsep.join(map(str, directories)) + os.pathsep + test_environment.get('PATH', '')
-    run('ctest', '--test-dir', build, '-C', 'Release', '--output-on-failure', env=test_environment)
+    run('ctest', '--test-dir', build, '-C', 'Release', '--output-on-failure', '--timeout', '90', env=test_environment)
     destination = args.output_dir.resolve()
     destination.mkdir(parents=True, exist_ok=True)
     preview = bool(args.runner)
@@ -111,9 +117,14 @@ def main():
                     'commit': output(*git, 'rev-parse', 'HEAD'), 'dirty_source': dirty,
                     'architecture': 'x86_64', 'validation_runtime': 'Wine on Linux' if preview else 'Windows',
                     'native_windows_verified': not preview,
-                    'compiler': re.search(r'^CMAKE_CXX_COMPILER:[^=]+=(.+)$', cache, re.M)[1],
+                    'compiler': compiler, 'compiler_version': compiler_version,
                     'executable_sha256': checksum(executable),
                     'libraries': libraries}
+        if args.runner:
+            metadata['wine_version'] = output(args.runner.resolve(), '--version')
+        dependency_manifest = notices / 'DEPENDENCIES.json'
+        if dependency_manifest.is_file():
+            metadata['dependency_packages'] = json.loads(dependency_manifest.read_text())
         (stage / 'BUILD-INFO.json').write_text(json.dumps(metadata, indent=2) + '\n')
         # Test the actual package under a clean dependency search path.
         verify = [sys.executable,
