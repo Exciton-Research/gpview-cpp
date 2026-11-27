@@ -89,7 +89,7 @@ private:
 	Fl_Button* my_but_cub_more = new Fl_Button(215, 250, 180, 25, "More Settings >>");
 	// other
 	Fl_Button* my_mol_but1 = new Fl_Button(415, 55, 170, 25, "Open a File");
-	Fl_Button* my_screenshot_png_but = new Fl_Button(415, 85, 170, 25, "Save Single ScreenShot");
+	Fl_Button* my_screenshot_png_but = new Fl_Button(415, 85, 170, 25, "Save Screenshot");
 	Fl_Button* my_backgroud_color_but = new Fl_Button(415, 270, 170, 25, "Backgroud Color");
 };
 

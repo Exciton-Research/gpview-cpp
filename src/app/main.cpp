@@ -140,7 +140,7 @@ int main(int argc, char* argv[])
         mydisplay->reset();
         mydisplay->gjf_log_xyz(0, 3, atoms, x, y, z, 1, 0);
     }
-    if (smoke_test || !initial_file.empty()) {
+    if (smoke_test && initial_file.empty()) {
         vtkRendererCollection* renderers = window->GetRenderers();
         renderers->InitTraversal();
         while (vtkRenderer* renderer = renderers->GetNextItem())

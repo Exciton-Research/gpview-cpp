@@ -21,6 +21,7 @@ SPDX-License-Identifier: Apache-2.0
 #include "ReadQcheminp.h"
 #include "CubeSetting.h"
 #include "ChartPlot.h"
+#include <vtkRendererCollection.h>
 
 using namespace std;
 using namespace arma;
@@ -99,6 +100,12 @@ bool open_molecule_file(const string& path, string& error)
         myfltkgui->setting_reset();
         myfltkgui->setting_molslider_xyz_animation(999, 1);
         load_molecule_func();
+        // Fit every newly opened document, including files selected in the GUI.
+        vtkRendererCollection* renderers = gpvrenwin->GetRenderers();
+        renderers->InitTraversal();
+        while (vtkRenderer* renderer = renderers->GetNextItem())
+            renderer->ResetCamera();
+        gpvrenwin->Render();
         return true;
     } catch (const std::exception& failure) {
         error = "Unable to load " + path + ": " + failure.what();

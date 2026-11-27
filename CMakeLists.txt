@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.16)
-project(GPView VERSION 1.2.0 LANGUAGES C CXX)
+project(GPView VERSION 1.2.1 LANGUAGES C CXX)
 
 option(GPVIEW_BUILD_DESKTOP "Build the FLTK and VTK desktop application" ON)
 option(GPVIEW_BUILD_DYNAMICS "Build the Linux dynamics command-line application" OFF)

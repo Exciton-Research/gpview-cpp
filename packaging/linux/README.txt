@@ -10,7 +10,7 @@ Portable archive:
 
 AppImage:
   chmod +x GPView-*.AppImage
-  ./GPView-1.2.0-linux-x86_64.AppImage
+  ./GPView-1.2.1-linux-x86_64.AppImage
   If FUSE is unavailable, add --appimage-extract-and-run before application arguments.
 
 Command-line options:
