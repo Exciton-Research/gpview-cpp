@@ -1,0 +1,104 @@
+# Sources are grouped explicitly so optional workflows do not enter other targets.
+
+set(GPVIEW_SHARED_SOURCES
+  AnaDensityMatrix.cpp
+  GenFunc.cpp
+  ReadG09Cube.cpp
+  ReadG09fchk.cpp
+  ReadG09log.cpp
+  ReadG09rwf.cpp
+  ReadG09wfx.cpp
+  ReadGAMESSinp.cpp
+  ReadGAMESSout.cpp
+  ReadMDxyz.cpp
+  ReadMOPACinp.cpp
+  ReadMOPROinp.cpp
+  ReadMolden.cpp
+  ReadNWCheminp.cpp
+  ReadQcheminp.cpp
+  Readgjf.cpp
+  WriteG09Cube.cpp
+)
+
+set(GPVIEW_DESKTOP_SOURCES
+  app/main.cpp
+  gui/CubeSetting.cpp
+  gui/Fltk1Cube.cpp
+  gui/Fltk2Cube.cpp
+  gui/FltkAnaDM.cpp
+  gui/FltkAnaTransitionDM.cpp
+  gui/FltkDensityAnaDouble.cpp
+  gui/FltkDensityAnaRDG.cpp
+  gui/FltkDensityAnaSingle.cpp
+  gui/FltkG09wfx.cpp
+  gui/FltkImage2AVI.cpp
+  gui/FltkPlotTransitionDM.cpp
+  gui/FltkfchkInterface.cpp
+  gui/FltkrwfExtraction.cpp
+  gui/GPVAnaDM.cpp
+  gui/GPVAnaTransitionDM.cpp
+  gui/GPVCubeRDG.cpp
+  gui/GPVDisplayMolecule.cpp
+  gui/GPVImage2AVI.cpp
+  gui/GPVNAMDView.cpp
+  gui/GPVOperationDoubleCube.cpp
+  gui/GPVOperationSingleCube.cpp
+  gui/GPVPlot1Cube.cpp
+  gui/GPVPlot2Cube.cpp
+  gui/GPVPlotDosSpect.cpp
+  gui/GPVPlotTransitionDM.cpp
+  gui/GPVfchkIterface.cpp
+  gui/GPVrwfExtraction.cpp
+  gui/GPVwfxinterface.cpp
+  gui/MainGUI.cpp
+  gui/fltkPlotDosSpect.cpp
+  gui/fltknamdview.cpp
+  rendering/ChartPlot.cpp
+  rendering/ContourPlot.cpp
+  rendering/Display2Cube.cpp
+  rendering/DisplayMolecule.cpp
+  rendering/Image2AVI.cpp
+)
+
+set(GPVIEW_DYNAMICS_SOURCES
+  dynamics/1000.cpp
+  dynamics/1009.cpp
+  dynamics/1010.cpp
+  dynamics/1011.cpp
+  dynamics/1012.cpp
+  dynamics/1013.cpp
+  dynamics/1014.cpp
+  dynamics/1100.cpp
+  dynamics/1101.cpp
+  dynamics/1102.cpp
+  dynamics/1103.cpp
+  dynamics/1104.cpp
+  dynamics/1105.cpp
+  dynamics/1106.cpp
+  dynamics/1111.cpp
+  dynamics/1115.cpp
+  dynamics/1201.cpp
+  dynamics/1203.cpp
+  dynamics/1205.cpp
+  dynamics/1207.cpp
+  dynamics/1210.cpp
+  dynamics/1212.cpp
+  dynamics/1214.cpp
+  dynamics/1215.cpp
+  dynamics/1216.cpp
+  dynamics/1220.cpp
+  dynamics/CIoverlap20.cpp
+  dynamics/anaCIcoe.cpp
+  dynamics/anatrdn.cpp
+  dynamics/cislater.cpp
+  dynamics/collectfm.cpp
+  dynamics/createg09gjf.cpp
+  dynamics/gpvodeiv2.cpp
+  dynamics/gpvrang.cpp
+  dynamics/hmpath.cpp
+  dynamics/mainQD.cpp
+  dynamics/moleculecom.cpp
+  dynamics/readg09gjf.cpp
+  dynamics/set_para.cpp
+  dynamics/slatoverlap19.cpp
+)

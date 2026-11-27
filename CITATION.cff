@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use GPView in research, please cite the GPView paper."
+title: GPView
+type: software
+authors:
+  - family-names: Shi
+    given-names: Tian
+  - family-names: Wang
+    given-names: Ping
+preferred-citation:
+  type: article
+  title: "GPView: a program for wave function analysis and visualization"
+  authors:
+    - family-names: Shi
+      given-names: Tian
+    - family-names: Wang
+      given-names: Ping
+  journal: Journal of Molecular Graphics and Modelling
+  volume: "70"
+  start: "305"
+  end: "314"
+  year: 2016
+  doi: 10.1016/j.jmgm.2016.10.015

@@ -1,106 +1,45 @@
-# GPView
-The GPView program is a C++ package for wave function analysis and visualization. It was developed and maintained by Tian Shi and Ping Wang. You can obtain the software by emailing tshi@vt.edu.
+# GPView C++
 
-Please cite the following paper if you are using GPView:
+GPView is a C++ program for wave function analysis and visualization, developed by Tian Shi and Ping Wang. The desktop application uses FLTK for its controls and VTK for molecular structures, cube isosurfaces, charts, and matrix plots.
+
+The desktop application and optional dynamics command-line application build on Linux with current dependencies. Desktop startup and software rendering have been checked with VTK 9.5 and FLTK 1.3. See the [build guide](docs/BUILDING.md) for the verified versions and commands, and [release preparation](docs/RELEASING.md) for remaining packaging and licensing work.
+
+## Capabilities
+
+The application includes molecular file readers, trajectory viewing, cube arithmetic and visualization, density matrix analysis, natural and transition orbital calculations, bond orders, and image or movie export. The original numerical formulas, constants, and algorithms are preserved. Linux dynamics workflows are kept separately under `src/dynamics/`.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/` | Shared numerical analysis, file readers, and common headers |
+| `src/app/` | Desktop entry point |
+| `src/gui/` | FLTK controls and application callbacks |
+| `src/rendering/` | VTK molecular, cube, chart, contour, and movie rendering |
+| `src/dynamics/` | Linux command-line entry point, dynamics workflows, and parameter tables |
+| `resources/windows/` | Application icon and Windows resource definitions |
+| `docs/` | User guide, build status, source map, licensing review, and release preparation |
+| `tests/` | Cube regression, workflow input validation, and command-line checks |
+
+Generated build output, superseded installation documents, and historical screenshots containing obsolete contacts are excluded from Git. Builds should use a separate `build/` directory.
+
+## Development
+
+Start with the [source map](docs/ARCHITECTURE.md), [build guide](docs/BUILDING.md), and [contribution guide](CONTRIBUTING.md). The default CMake target builds the desktop application; enable `GPVIEW_BUILD_DYNAMICS` for the Linux command-line workflows. VTK, FLTK, Armadillo, and GSL are discovered through CMake rather than hard-coded library paths.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 2
+ctest --test-dir build --output-on-failure
+./build/src/gpview
 ```
-@article{shi2016gpview,
-  title={GPView: a program for wave function analysis and visualization},
-  author={Shi, Tian and Wang, Ping},
-  journal={Journal of Molecular Graphics and Modelling},
-  volume={70},
-  pages={305--314},
-  year={2016},
-  publisher={Elsevier}
-}
-```
-<p align="left">
-  <img src="figures/11.png" width="800" title="Visualize Molecules" alt="Cannot Access">
-</p>
 
-## Usuage
+## Citation
 
-### Graphics
-- Display molecular structures. GPView can read data from G09 gjf (or com), G09 fchk, G09 wfx, G09 log files, XYZ file, PDB file, and show molecular structures. It can also read molecular structures from input files of GAMESS, MOPAC, Q-chem, Mopro and NWchem.
-- Animate single MD trajectories. Structures are from XYZ files.
-- Display electronic structures. GPView can read data from CUB (or CUBE) file and display iso-surface for molecular orbitals and electron densities. One can also view a couple of cubes together, which is very convenient for visualizing HOMO-LUMO, Hole-Particle simultaneously.
-- Contour Plot and Matrix Color Map, e.g. plot transition density matrices
-- Plot Density of States and Spectrum (Oscillator Strength).
-- Interface with outputs of GPV-ESMD program, which is a package for Non-Adiabatic Excited-State MD, and simulate the results of single MD trajectories, including molecular structures, potential energy surfaces, non-adibatic coupling terms, hopping probability and bond lengths. It can plot the average state populations as well.
+Tian Shi and Ping Wang, “GPView: a program for wave function analysis and visualization,” *Journal of Molecular Graphics and Modelling* **70** (2016), 305–314. DOI: [10.1016/j.jmgm.2016.10.015](https://doi.org/10.1016/j.jmgm.2016.10.015).
 
-### Analysis
-- Extract matrices from rwf dumped files.
-- Read parameters from fchk files, calculate various types of orbitals and generate wfx files.
-- Read parameters from wfx files, calculate orbitals and density, and generate cube files.
-- Calculate charge transfer number matrices from transition density matrices.
-- Calculate contracted transition density matrices from transition density matrices.
-- Calculate Mulliken bond order.
-- Calculate Wiberg bond order, and total and free valences.
-- Calculate Mayer bond order, and total and free valences.
-- Generate Molecular Orbitals (Restricted Closed Shell, Restricted Open Shell, Unrestricted).
-- Generate Total SCF density (Alpha, Beta, Total, Spin).
-- Generate Gradient Norm Density.
-- Generate Laplacian of Electron Density.
-- Generate Natural Orbitals.
-- Generate Natural Transition Orbitals (NTO).
-- Calculate NTO participation ratio.
-- Generate Hole-Particle and Transition Density.
-- Generate Natural Difference Orbitals.
-- Generate Detachment and Attachment Density.
-- Calculations based on cube elements directly, such as taking sum, difference, square and scale.
+Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff). The [user guide](docs/USER_GUIDE.md) introduces the scientific workflows in the source.
 
-### Output Figures and Videos
-- Save the screenshots to PNG files.
-- Save the MD animations to AVI files.
-- PNG->AVI conversion.
+## Licensing
 
-## Installation instructions
-### Windows
-
-Installation and Uninstallation are both very easy.
-
-- GPView is installed in C:\\\\ by default. You can’t change the directory actually. You just need to follow the instruction of installer.
-- GPView will not affect anything out of C:\\\\GPView directory.
-- To uninstall it, click uninstall.exe in the GPView folder. Alternately, you can go to feature and application to uninstall it.
-
-### MacOS
-
-- Download the GPView.dmg file.
-- Install GPView.
-- Open a terminal and copy the libraries in the /Applications/GPView/Libraries/* directory to /usr/local/lib. You can run:
- 
-    ```
-    cd /Applications/GPView/Libraries/
-    sudo cp *vtk* /usr/local/lib
-    sudo cp *arma* /usr/local/lib
-    ```
-
-You are ready to use GPView. 
-
-- If you want to uninstall GPView, you can delete the GPView folder in Applications and also you need to remove the shared libraries. You can run
-    
-    ```
-    sudo rm /usr/local/lib/*vtk*
-    sudo rm /usr/local/lib/*arma*
-    ```
-    
-- You can also open GPView by running
-
-    ```
-    cd /Applications/GPView/gpview.app/Contents/MacOS/
-    ./gpview
-    ```
-
-Note: We developed GPView in Windows system and we are not sure if the Mac version works propers. If you experience any bug, please contact tshi@vt.edu.
-
-# Demos
-
-<p align="left">
-  <img src="figures/main.png" width="800" title="Main Panel" alt="Cannot Access">
-</p>
-<p align="left">
-  <img src="figures/22.png" width="800" title="Visualize Wavefunctions" alt="Cannot Access">
-</p>
-<p align="left">
-  <img src="figures/33.png" width="800" title="Transition Density Matrix" alt="Cannot Access">
-</p>
-
+The repository retains its existing [MIT license](LICENSE). Imported dynamics files also carry GPL version 3 or later notices. Preserve the file-level notices and see the [licensing inventory](docs/LICENSING.md) before choosing release terms. Licensing reconciliation remains open.

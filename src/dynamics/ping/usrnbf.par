@@ -1,0 +1,20 @@
+begin$
+
+1	H	h	2
+3	Li	li	9
+4	Be	be	9
+5	B	b	9
+6	C	c	9
+7	N	n	9
+8	O	o	9
+9	F	f	9
+11	Na	na	13
+12	Mg	mg	13
+13	Al	al	13
+14	Si	si	13
+15	P	p	13
+16	S	s	13
+17	Cl	cl	13
+
+end$
+user specifies the number of basis functions.
