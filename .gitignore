@@ -5,7 +5,11 @@
 /build/
 /build-*/
 /out/
-/dist/
+/dist/*
+!/dist/GPView-1.2.0-linux-x86_64.AppImage
+!/dist/GPView-1.2.0-linux-x86_64.tar.gz
+!/dist/GPView-1.2.0-linux-x86_64.build-info.json
+!/dist/SHA256SUMS
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake

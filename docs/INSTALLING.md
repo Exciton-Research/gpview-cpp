@@ -2,7 +2,7 @@
 
 ## Linux x86-64
 
-The release files are `GPView-1.2.0-linux-x86_64.AppImage`, `GPView-1.2.0-linux-x86_64.tar.gz`, a build manifest, and `SHA256SUMS`. The local release builder writes them under `dist/`; these files must be uploaded as release assets before they are available to other users.
+The compiled [AppImage](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/GPView-1.2.0-linux-x86_64.AppImage), [portable archive](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/GPView-1.2.0-linux-x86_64.tar.gz), [build manifest](../dist/GPView-1.2.0-linux-x86_64.build-info.json), and [SHA256SUMS](../dist/SHA256SUMS) are committed under `dist/`. Download them from the repository or use the files included in your checkout.
 
 Packages include VTK, FLTK, Armadillo, and their numerical runtime libraries. You need a Linux x86-64 desktop with glibc 2.35 or newer, X11 or XWayland, and functioning OpenGL 3.2 or newer drivers. Ubuntu 22.04 is the build baseline; package launch and rendering have been verified on clean Ubuntu 22.04 and 24.04 environments. GPU drivers and the system windowing libraries come from your operating system.
 

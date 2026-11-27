@@ -4,6 +4,8 @@ GPView is a C++ program for wave function analysis and visualization, developed 
 
 Linux x86-64 packaging produces a portable AppImage and an extractable archive with VTK, FLTK, and numerical runtime libraries included. The packages have been checked in clean Ubuntu 22.04 and 24.04 environments without those libraries installed. They require glibc 2.35 or newer, an X11 or XWayland desktop, and OpenGL 3.2 or newer drivers. See [installation](docs/INSTALLING.md) and [building releases](docs/RELEASING.md).
 
+Download the compiled Linux [AppImage](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/GPView-1.2.0-linux-x86_64.AppImage) or [portable archive](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/GPView-1.2.0-linux-x86_64.tar.gz). The matching [checksums](dist/SHA256SUMS) and [build manifest](dist/GPView-1.2.0-linux-x86_64.build-info.json) are committed alongside them.
+
 Native macOS `.app` and `.dmg` packaging is prepared but has not been compiled or verified on a Mac. Windows packaging is not verified. The optional Linux dynamics program remains a separate source-build target.
 
 ## Capabilities

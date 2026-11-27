@@ -62,6 +62,8 @@ Before publishing either architecture, test the copied app on a second Mac witho
 
 ## Publishing
 
-Upload binary artifacts, their manifests, and checksums as GitHub release assets. Keep binaries out of Git source history. Include the verified runtime platforms and remaining limitations in release notes. Tag the exact source revision used by the packages; do not move the historical `v1.2.0-rc.1` tag.
+The verified Linux 1.2.0 AppImage, portable archive, build manifest, and checksums are committed under `dist/`. The ignore rules explicitly select these release files; other packaging output remains ignored. When committing a new binary version, update those entries and the download links together. Preserve the source revision recorded in each build manifest so the executable remains traceable to the code used to build it.
+
+GitHub release assets can also provide these downloads. Include the verified runtime platforms and remaining limitations in release notes. Tag the exact source revision used by the packages; preserve the existing release tags.
 
 GPView uses Apache-2.0; bundled libraries keep their own terms and notices. Original author credits and the existing matplot acknowledgment remain in `NOTICE`. No matplot library is linked or vendored. See [licensing](LICENSING.md).

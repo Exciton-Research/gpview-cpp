@@ -1,0 +1,856 @@
+{
+  "project": "GPView",
+  "version": "1.2.0",
+  "license": "Apache-2.0",
+  "commit": "cf6e3c7664dbec8de514de7038aeae9ca6b80401",
+  "dirty_source": false,
+  "platform": "Linux x86-64",
+  "glibc_baseline": "2.35",
+  "build_os": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "cmake": "cmake version 3.22.1",
+  "linuxdeploy_sha256": "4c117250840331f1db966aef18a03ef74c4d78718fa3a9f84d3d65c24b748cf6",
+  "libraries": [
+    {
+      "file": "libGL.so.1",
+      "sha256": "7f91aa1b2b72ed3512038d888c70e854d16c1f7ff8e3652e37b2ad80bab9b08c",
+      "package": "libgl1:amd64",
+      "version": "1.4.0-1",
+      "source_package": "libglvnd",
+      "source_version": "1.4.0-1"
+    },
+    {
+      "file": "libGLEW.so.2.2",
+      "sha256": "25029b85e3aac509bbfa8fe4996f3db01fc9b0286ffe01b85f988a742d25c9f9",
+      "package": "libglew2.2:amd64",
+      "version": "2.2.0-4",
+      "source_package": "glew",
+      "source_version": "2.2.0-4"
+    },
+    {
+      "file": "libGLX.so.0",
+      "sha256": "6b88dce067c7b7366b32f256974493c36cccfef66065196641ed49355f2198c4",
+      "package": "libglx0:amd64",
+      "version": "1.4.0-1",
+      "source_package": "libglvnd",
+      "source_version": "1.4.0-1"
+    },
+    {
+      "file": "libGLdispatch.so.0",
+      "sha256": "bcd8eae245de5f4636426464fbc92f74459c2545ac13a1b51e12978237e432b9",
+      "package": "libglvnd0:amd64",
+      "version": "1.4.0-1",
+      "source_package": "libglvnd",
+      "source_version": "1.4.0-1"
+    },
+    {
+      "file": "libOpenGL.so.0",
+      "sha256": "cb23ed719a35dc9614d7866a392e2c4664348477a45c77c13e506d45fa017653",
+      "package": "libopengl0:amd64",
+      "version": "1.4.0-1",
+      "source_package": "libglvnd",
+      "source_version": "1.4.0-1"
+    },
+    {
+      "file": "libXau.so.6",
+      "sha256": "83c357daf3642e964695db5240a4b07fb0b7fe7c79fbe08a59c4102beed4bcee",
+      "package": "libxau6:amd64",
+      "version": "1:1.0.9-1build5",
+      "source_package": "libxau",
+      "source_version": "1:1.0.9-1build5"
+    },
+    {
+      "file": "libXcursor.so.1",
+      "sha256": "8b88b7a4173d31c4be867a20dbe95c3b9e76efa83396a420266c7ec80d07377d",
+      "package": "libxcursor1:amd64",
+      "version": "1:1.2.0-2build4",
+      "source_package": "libxcursor",
+      "source_version": "1:1.2.0-2build4"
+    },
+    {
+      "file": "libXdmcp.so.6",
+      "sha256": "b19d1f9fe20f974877673a7ff921a2537062ad9d171728123bbecee564e999a1",
+      "package": "libxdmcp6:amd64",
+      "version": "1:1.1.3-0ubuntu5",
+      "source_package": "libxdmcp",
+      "source_version": "1:1.1.3-0ubuntu5"
+    },
+    {
+      "file": "libXext.so.6",
+      "sha256": "55f3aed8af7c1c725cd25fc6a8e5b03c2eb607a53aba57c1890efb77f2bc7c77",
+      "package": "libxext6:amd64",
+      "version": "2:1.3.4-1build1",
+      "source_package": "libxext",
+      "source_version": "2:1.3.4-1build1"
+    },
+    {
+      "file": "libXfixes.so.3",
+      "sha256": "556c43435071021981829266373dceb4a2538e49d602ec36a1b45d38f9bf46ff",
+      "package": "libxfixes3:amd64",
+      "version": "1:6.0.0-1",
+      "source_package": "libxfixes",
+      "source_version": "1:6.0.0-1"
+    },
+    {
+      "file": "libXft.so.2",
+      "sha256": "f10cdd5b0834adc0c3540e77e2054b1253e6d34b57090668511dce8ecc88da2c",
+      "package": "libxft2:amd64",
+      "version": "2.3.4-1",
+      "source_package": "xft",
+      "source_version": "2.3.4-1"
+    },
+    {
+      "file": "libXinerama.so.1",
+      "sha256": "c99ddcbb9ef30dacc6a1303d5ba0c4b907b78fc07e1e3935335e591ea4949438",
+      "package": "libxinerama1:amd64",
+      "version": "2:1.1.4-3",
+      "source_package": "libxinerama",
+      "source_version": "2:1.1.4-3"
+    },
+    {
+      "file": "libXrender.so.1",
+      "sha256": "615f164195821db3930f475e066ceee19dfb79aa9a46d693d292520ab678ffce",
+      "package": "libxrender1:amd64",
+      "version": "1:0.9.10-1ubuntu0.22.04.1",
+      "source_package": "libxrender",
+      "source_version": "1:0.9.10-1ubuntu0.22.04.1"
+    },
+    {
+      "file": "libarmadillo.so.10",
+      "sha256": "84a5364dbf210c4d6d98483a4b3a61d4d94ef3213999a243ea4541d2653e51df",
+      "package": "libarmadillo10",
+      "version": "1:10.8.2+dfsg-1",
+      "source_package": "armadillo",
+      "source_version": "1:10.8.2+dfsg-1"
+    },
+    {
+      "file": "libarpack.so.2",
+      "sha256": "d240dcf6b76f199049c280a21532dbc91232c8833548e8b62eebcad63c5dfdce",
+      "package": "libarpack2:amd64",
+      "version": "3.8.0-1",
+      "source_package": "arpack",
+      "source_version": "3.8.0-1"
+    },
+    {
+      "file": "libblas.so.3",
+      "sha256": "e64c3e74dabc6b77d0155e2a7560e4d67fc2f20d1c23f9cdb46cad2969f6affc",
+      "package": "libblas3:amd64",
+      "version": "3.10.0-2ubuntu1",
+      "source_package": "lapack",
+      "source_version": "3.10.0-2ubuntu1"
+    },
+    {
+      "file": "libbrotlicommon.so.1",
+      "sha256": "b1233db670cbb851c2cc5def65fe8a2706285715f53c36ba9b2c843246cb7d89",
+      "package": "libbrotli1:amd64",
+      "version": "1.0.9-2ubuntu0.1",
+      "source_package": "brotli",
+      "source_version": "1.0.9-2ubuntu0.1"
+    },
+    {
+      "file": "libbrotlidec.so.1",
+      "sha256": "8c3cbc320aa9f5542d44cddc40e711d50f149aa4987d2997f16fd738f8163657",
+      "package": "libbrotli1:amd64",
+      "version": "1.0.9-2ubuntu0.1",
+      "source_package": "brotli",
+      "source_version": "1.0.9-2ubuntu0.1"
+    },
+    {
+      "file": "libbsd.so.0",
+      "sha256": "3a6050f53307235ebc758b090c9ad5f730862ced5ae86879b422ed276dfea17c",
+      "package": "libbsd0:amd64",
+      "version": "0.11.5-1",
+      "source_package": "libbsd",
+      "source_version": "0.11.5-1"
+    },
+    {
+      "file": "libcairo.so.2",
+      "sha256": "cbedd7eef76a95c2a43af8c0a8ef016d3eba8b147f1315035617aa86b7682cbe",
+      "package": "libcairo2:amd64",
+      "version": "1.16.0-5ubuntu2.1",
+      "source_package": "cairo",
+      "source_version": "1.16.0-5ubuntu2.1"
+    },
+    {
+      "file": "libdeflate.so.0",
+      "sha256": "3ef525854a39f0fee2c5b10aab12105bb6e19fa67fd27ca414384358b674b39d",
+      "package": "libdeflate0:amd64",
+      "version": "1.10-2",
+      "source_package": "libdeflate",
+      "source_version": "1.10-2"
+    },
+    {
+      "file": "libdouble-conversion.so.3",
+      "sha256": "c35a23e248a405c2e9421100ec3a14fc71f50e3f27455c344da6aaf489add2fe",
+      "package": "libdouble-conversion3:amd64",
+      "version": "3.1.7-4",
+      "source_package": "double-conversion",
+      "source_version": "3.1.7-4"
+    },
+    {
+      "file": "libevent_core-2.1.so.7",
+      "sha256": "985b755da091980a2040aebeddd1a150c07b083a569ac00273ff0609f79ef04c",
+      "package": "libevent-core-2.1-7:amd64",
+      "version": "2.1.12-stable-1ubuntu0.2",
+      "source_package": "libevent",
+      "source_version": "2.1.12-stable-1ubuntu0.2"
+    },
+    {
+      "file": "libevent_pthreads-2.1.so.7",
+      "sha256": "55d1e74e8e41b2c97616c4816a347ea5c5ae3c4b4943665ee25f4d317ba4768d",
+      "package": "libevent-pthreads-2.1-7:amd64",
+      "version": "2.1.12-stable-1ubuntu0.2",
+      "source_package": "libevent",
+      "source_version": "2.1.12-stable-1ubuntu0.2"
+    },
+    {
+      "file": "libfltk.so.1.3",
+      "sha256": "9344efff614cab9cccf67682343796d8e9fa756e0b5262bd18426bee8c392f85",
+      "package": "libfltk1.3:amd64",
+      "version": "1.3.8-4",
+      "source_package": "fltk1.3",
+      "source_version": "1.3.8-4"
+    },
+    {
+      "file": "libgfortran.so.5",
+      "sha256": "01897aae5ebd80772e28a6b9e4ed22e8ef7d6607a3a25c82c594556f78fc12ed",
+      "package": "libgfortran5:amd64",
+      "version": "12.3.0-1ubuntu1~22.04.3",
+      "source_package": "gcc-12",
+      "source_version": "12.3.0-1ubuntu1~22.04.3"
+    },
+    {
+      "file": "libhwloc.so.15",
+      "sha256": "365a44aab832a2dd1a5cf3d76009da9f49b1cdbb98bf8b35372dc9bbba37fccb",
+      "package": "libhwloc15:amd64",
+      "version": "2.7.0-2ubuntu1",
+      "source_package": "hwloc",
+      "source_version": "2.7.0-2ubuntu1"
+    },
+    {
+      "file": "libjbig.so.0",
+      "sha256": "7e1f9c6aa9854e5a8334d893c3d61e06d0d7928ccda35b23c3faa789854894df",
+      "package": "libjbig0:amd64",
+      "version": "2.1-3.1ubuntu0.22.04.1",
+      "source_package": "jbigkit",
+      "source_version": "2.1-3.1ubuntu0.22.04.1"
+    },
+    {
+      "file": "libjpeg.so.8",
+      "sha256": "988e1b135d6f5eb24ac22365be09b7c32f2622bd9407e144533c2de59c479a8d",
+      "package": "libjpeg-turbo8:amd64",
+      "version": "2.1.2-0ubuntu1",
+      "source_package": "libjpeg-turbo",
+      "source_version": "2.1.2-0ubuntu1"
+    },
+    {
+      "file": "liblapack.so.3",
+      "sha256": "f33e783a68e9071da65bd186c669b23f4dd31c2e123f45a81cb8d43d30fc99bf",
+      "package": "liblapack3:amd64",
+      "version": "3.10.0-2ubuntu1",
+      "source_package": "lapack",
+      "source_version": "3.10.0-2ubuntu1"
+    },
+    {
+      "file": "liblz4.so.1",
+      "sha256": "a0389fe873ac26d4cc4391b8eb18d49ae1e3942fc4969604e13a4fdf0219303e",
+      "package": "liblz4-1:amd64",
+      "version": "1.9.3-2build2",
+      "source_package": "lz4",
+      "source_version": "1.9.3-2build2"
+    },
+    {
+      "file": "liblzma.so.5",
+      "sha256": "ef8dfee63b2c6f45bea15e9842d8435ca8424025420c28ea111cfed34a78b6bc",
+      "package": "liblzma5:amd64",
+      "version": "5.2.5-2ubuntu1.2",
+      "source_package": "xz-utils",
+      "source_version": "5.2.5-2ubuntu1.2"
+    },
+    {
+      "file": "libmd.so.0",
+      "sha256": "a0777b896aa5f6f573927c3f5942ad2b2f0183e30f3160280c297de2a91ab803",
+      "package": "libmd0:amd64",
+      "version": "1.0.4-1build1",
+      "source_package": "libmd",
+      "source_version": "1.0.4-1build1"
+    },
+    {
+      "file": "libmpi.so.40",
+      "sha256": "c19c1d226a9a2c1c0d28b0c5623ae68f57feb36717e1a326fabc95d3f58015a4",
+      "package": "libopenmpi3:amd64",
+      "version": "4.1.2-2ubuntu1",
+      "source_package": "openmpi",
+      "source_version": "4.1.2-2ubuntu1"
+    },
+    {
+      "file": "libogg.so.0",
+      "sha256": "252e3a9bcc6d83d7d27b6e5237abd4bea7483408ff7f216250c759479c4680bd",
+      "package": "libogg0:amd64",
+      "version": "1.3.5-0ubuntu3",
+      "source_package": "libogg",
+      "source_version": "1.3.5-0ubuntu3"
+    },
+    {
+      "file": "libopen-pal.so.40",
+      "sha256": "2f15f2868bb938890f5b3b69868863d2643ad37418aaa9b06ab7e3f01def7bfe",
+      "package": "libopenmpi3:amd64",
+      "version": "4.1.2-2ubuntu1",
+      "source_package": "openmpi",
+      "source_version": "4.1.2-2ubuntu1"
+    },
+    {
+      "file": "libopen-rte.so.40",
+      "sha256": "a9f8a069fed5523abd7f814485fd99eaccafaa0c6baf4054bec09dde2188494c",
+      "package": "libopenmpi3:amd64",
+      "version": "4.1.2-2ubuntu1",
+      "source_package": "openmpi",
+      "source_version": "4.1.2-2ubuntu1"
+    },
+    {
+      "file": "libpixman-1.so.0",
+      "sha256": "4045394a9169bd6665e2895fe8e69341ebdbaa71c88c41180cb29a5df99a07c5",
+      "package": "libpixman-1-0:amd64",
+      "version": "0.40.0-1ubuntu0.22.04.1",
+      "source_package": "pixman",
+      "source_version": "0.40.0-1ubuntu0.22.04.1"
+    },
+    {
+      "file": "libpng16.so.16",
+      "sha256": "578149332b222b6e8164f4c9560fe374f99659e5079906d120291e77996a6b87",
+      "package": "libpng16-16:amd64",
+      "version": "1.6.37-3ubuntu0.7",
+      "source_package": "libpng1.6",
+      "source_version": "1.6.37-3ubuntu0.7"
+    },
+    {
+      "file": "libquadmath.so.0",
+      "sha256": "4f89f11ab3e0cddb27286f97eeb75e336b2329d59a2103b0f5100521f63fdd5a",
+      "package": "libquadmath0:amd64",
+      "version": "12.3.0-1ubuntu1~22.04.3",
+      "source_package": "gcc-12",
+      "source_version": "12.3.0-1ubuntu1~22.04.3"
+    },
+    {
+      "file": "libsuperlu.so.5",
+      "sha256": "6c3599c759bd517e45d0f5a280ee999cc020f47bc2e35b63701712c100e4f6e5",
+      "package": "libsuperlu5:amd64",
+      "version": "5.3.0+dfsg1-2",
+      "source_package": "superlu",
+      "source_version": "5.3.0+dfsg1-2"
+    },
+    {
+      "file": "libtbb.so.12",
+      "sha256": "55f6db6acf627d9dfd0875304bc02e439359a54ed75cf241032015df332a9893",
+      "package": "libtbb12:amd64",
+      "version": "2021.5.0-7ubuntu2",
+      "source_package": "onetbb",
+      "source_version": "2021.5.0-7ubuntu2"
+    },
+    {
+      "file": "libtheoradec.so.1",
+      "sha256": "499c9a5700cc48f285bfe53a5a5313b24fece8b33bc0c5151099766134eefb76",
+      "package": "libtheora0:amd64",
+      "version": "1.1.1+dfsg.1-15ubuntu4",
+      "source_package": "libtheora",
+      "source_version": "1.1.1+dfsg.1-15ubuntu4"
+    },
+    {
+      "file": "libtheoraenc.so.1",
+      "sha256": "11cadb39bfca15e8ae9cf97291bf8261cc6daedb7abb37367ea2ef1212ccfbb5",
+      "package": "libtheora0:amd64",
+      "version": "1.1.1+dfsg.1-15ubuntu4",
+      "source_package": "libtheora",
+      "source_version": "1.1.1+dfsg.1-15ubuntu4"
+    },
+    {
+      "file": "libtiff.so.5",
+      "sha256": "0eb7f2496073a9d90fc10a2232de7fbddd4621bf69e49e57964fe88b495e88d9",
+      "package": "libtiff5:amd64",
+      "version": "4.3.0-6ubuntu0.14",
+      "source_package": "tiff",
+      "source_version": "4.3.0-6ubuntu0.14"
+    },
+    {
+      "file": "libudev.so.1",
+      "sha256": "c5d24d5a14868dd1d4a840a896b74251326a4adb7f41706fb5dde4b0300e35c9",
+      "package": "libudev1:amd64",
+      "version": "249.11-0ubuntu3.12",
+      "source_package": "systemd",
+      "source_version": "249.11-0ubuntu3.12"
+    },
+    {
+      "file": "libvtkChartsCore-9.1.so.1",
+      "sha256": "ff79e5a9a564a0f809e19dcc139cf67fa1381b2799cf52d416fe56b54a88e4af",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonColor-9.1.so.1",
+      "sha256": "ba8956dd63e07c602744e741307656816284406ea79bf695852225090893c4b1",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonComputationalGeometry-9.1.so.1",
+      "sha256": "d1d4b8c78ba17116f5b1b19b088c51b1d4d6fff3365502482155482ef433124f",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonCore-9.1.so.1",
+      "sha256": "c3ece780522e2fe58f422a91d6aec3c2720f81a0e1fe6f7596c9c55662e93cf4",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonDataModel-9.1.so.1",
+      "sha256": "0c1eefdacb081f7c1dede013787fc5c8edcea85a7e233b77c7947bb4d2041f7f",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonExecutionModel-9.1.so.1",
+      "sha256": "91fb90351ad523a03aaaae09a08948debb060dd001498825f9058f4ea731b081",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonMath-9.1.so.1",
+      "sha256": "e9dad4be0b2272bd9f79d6c6eb09512af1f801c4a115d23a61a90c067f2839d7",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonMisc-9.1.so.1",
+      "sha256": "8b8e4634a96258cf8f3b232b4dbfe5f27916e5d7f663e519ac9885e2210c2927",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonSystem-9.1.so.1",
+      "sha256": "48aa1e8a71d3dac13ac4de6e15d503c6a8d3acbf3127ebfcd13586f7594dc77d",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkCommonTransforms-9.1.so.1",
+      "sha256": "277d46f46e787952dfcb22acb7adc255f53b219edd10edb1fb476924020620ff",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkDICOMParser-9.1.so.1",
+      "sha256": "4959a16e8c4f7bb7e4f661cf0246092bc6715e3ef897e86f872807e5c45d5dda",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkDomainsChemistry-9.1.so.1",
+      "sha256": "57be73d1844952b9da2dc412ceb4b07173ec463ea1726b1b286541fa0fc90436",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersCore-9.1.so.1",
+      "sha256": "dc8899ecfd6f7da8a3ed1b3dc3cad5ac5ed08d55ddcb7f46e56434888f610c8a",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersExtraction-9.1.so.1",
+      "sha256": "cbfa8c9d848acfa5ab2c102466a546131ec0c49f792de3c98509507ef81a0b31",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersGeneral-9.1.so.1",
+      "sha256": "1977b3501a9ef0aa665247cf2d495111c61a93ffe8b57d971637de0bbb289f0e",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersGeometry-9.1.so.1",
+      "sha256": "ec9b696f2bcdbdad3a1c5b372e7a9f78fce6e240c651160003fda563c7958f99",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersHybrid-9.1.so.1",
+      "sha256": "a658d7a8a0821129918ff18c9ca6eeaa7591d270c2530db58dd735f4e8675969",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersModeling-9.1.so.1",
+      "sha256": "4ff70da56b5ae33cc7efe882fb832641fb31435998c962a438245408a598ece3",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersSources-9.1.so.1",
+      "sha256": "e98d441466ad2557b05af583bee00670f725b3acad8e4ef4723337df1304aaa9",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersStatistics-9.1.so.1",
+      "sha256": "2a4b449869f27d2ff1bbd951724fafc734e73193c4d5e8fa0b5f9bbc2a91c818",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkFiltersTexture-9.1.so.1",
+      "sha256": "cf88c466498a82237504b270220682ca3ee0177a2b4f3d30032c331b482b95fd",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOChemistry-9.1.so.1",
+      "sha256": "868eea00b5d961985d9f37588c6ed1279c305cfcdaf23e3bda79f472861a2da9",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOCore-9.1.so.1",
+      "sha256": "4ff575df3aa553482c1b7061a60dc6906652f90a7a05c1b7991f282578368df0",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOImage-9.1.so.1",
+      "sha256": "0835e32c2e2670a1095b997c2789ead518e53ff6d40d1b3e752ea3d2fb4dd3ae",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOLegacy-9.1.so.1",
+      "sha256": "87af2e47853eeee14f6bc216c9c08091a909b71b03b735132bff3c253a60d9f5",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOMovie-9.1.so.1",
+      "sha256": "2e82078fb36e8557a6161e2885fda4fb6470bbe63d75d7bc2ad1170d8b3872e0",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOOggTheora-9.1.so.1",
+      "sha256": "4618d2cab1f86272fca36b06a66db862f899d919d38a72908ecff092f90a99ad",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOXML-9.1.so.1",
+      "sha256": "b0f77b0f241286012e8dff4aaf6b9ac5c7ab454e71c39946589a8029063efd16",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkIOXMLParser-9.1.so.1",
+      "sha256": "08dc580e2101e8b17863312bc2c45ed5826f3b474663a3115027826c45ae7e4a",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkImagingCore-9.1.so.1",
+      "sha256": "cfee65b43bac1c6e5ee8b47bfc9090206fd667beaf5ae1e1674a5b382063267d",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkImagingGeneral-9.1.so.1",
+      "sha256": "d2f16341854b911942f2bb1faa56734fe00b8eadbeafd13c6412eef34454bc38",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkImagingSources-9.1.so.1",
+      "sha256": "5b659aa235a458b54b6f88e5d5cad246d40ccab4628d494835bdf7e7e63cc258",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkInfovisCore-9.1.so.1",
+      "sha256": "f44699861f468299880ce7cb1ddfefaa939d8b667bc146764086cf097ecfa4cd",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkInteractionStyle-9.1.so.1",
+      "sha256": "acb0302298fc79120f81e6d7ffe0df89f8f6646baed88541690e1e41b239de87",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkInteractionWidgets-9.1.so.1",
+      "sha256": "2954b385cd6a85b3fd4d6673d4321bf5b6551ad09c0aa7914403f76ce1944c41",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkParallelCore-9.1.so.1",
+      "sha256": "1f4a65e5510b99f6979db9bec8519a39207c514d4ccc3a919d88aad370a3e15c",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkParallelDIY-9.1.so.1",
+      "sha256": "0acc4f673187f14eaf6e48dcde108265037b853da4586ac5d62e9a94340c615c",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkParallelMPI-9.1.so.1",
+      "sha256": "96e67a4595ed43e64d9a33e99f3e6f35422a6a8cdd5514dd31e795f2119c9855",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingAnnotation-9.1.so.1",
+      "sha256": "e368a1fdb87d841aa1c358e1d56aa96477f8657cea77ae254f8f90ede39102b1",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingContext2D-9.1.so.1",
+      "sha256": "b9d8ae8800ace58426618d050ceadb416860951f57cc6137a9fb7bbd05ec34b8",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingContextOpenGL2-9.1.so.1",
+      "sha256": "00858e08b8ca41cbe44cd093ccd61cf243950d72aa43e89f1081399ae0d8953c",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingCore-9.1.so.1",
+      "sha256": "ba20038d4347223a3cd319c50f194dbbe5a2ccfce4f598b60667008759701f06",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingFreeType-9.1.so.1",
+      "sha256": "a81e9e7e7b6e6f65726c70bee557ef1e1a696e2c6d9237d6238a029ffb9da131",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingLOD-9.1.so.1",
+      "sha256": "ee3441274018842eb6add69b0007c9bb8d9c7ce98ae28dbad41ae55e538e36bb",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingLabel-9.1.so.1",
+      "sha256": "c22141fc9e6b058bb66b7e2db4b0d033a02269d986569a7e098b10b705ad80a6",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingOpenGL2-9.1.so.1",
+      "sha256": "a77aecc9f02e73cf85ea38c0ea189a532398ff856be30ab90341c92ed794cf62",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkRenderingUI-9.1.so.1",
+      "sha256": "57dcbeb1f590265cd39907cc93a97b3804abb66ef73c763480cea22eb6517282",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkViewsContext2D-9.1.so.1",
+      "sha256": "152dd4872f76684f5e2ff4546d53b37ee03eef86be0fc7901841a6330074a6ab",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkViewsCore-9.1.so.1",
+      "sha256": "3a2029c995c3155f363e0f8e9a9a2f1879922e43e8057833bc154238d1387377",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkfmt-9.1.so.1",
+      "sha256": "f5c6db2325a6a857b58ebec9210db18a25c756319bbf3a333796ef7d0c491b01",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkkissfft-9.1.so.1",
+      "sha256": "c18520665cd1a85b15132a932bff2ad9d841ba6296a95d15535341ffee47a294",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkloguru-9.1.so.1",
+      "sha256": "ca9be1fa3c1c08370251e30bd94c9d693d53d4ef12f0c71835edd2c23441f41c",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkmetaio-9.1.so.1",
+      "sha256": "1d2d2fbbb21c30052eb88efbe41b164ddf019b7cabec69574f6548e492dacf29",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtkpugixml-9.1.so.1",
+      "sha256": "dbe16678e94bb1973c64e4575abfd8e26b7a3ac71b5562fb2dd7b7e8f3f8a1df",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libvtksys-9.1.so.1",
+      "sha256": "4b59bd925501bbe2e7a4fa03e4a73a49c31a78c54789efdf3530157a3e34cb49",
+      "package": "libvtk9.1:amd64",
+      "version": "9.1.0+really9.1.0+dfsg2-3build1",
+      "source_package": "vtk9",
+      "source_version": "9.1.0+really9.1.0+dfsg2-3build1"
+    },
+    {
+      "file": "libwebp.so.7",
+      "sha256": "c906518ee80e037f71c1d4be068a7ebc0399dd038e1272ee05abde346ba21850",
+      "package": "libwebp7:amd64",
+      "version": "1.2.2-2ubuntu0.22.04.2",
+      "source_package": "libwebp",
+      "source_version": "1.2.2-2ubuntu0.22.04.2"
+    },
+    {
+      "file": "libxcb-render.so.0",
+      "sha256": "273fca89060c3498d8da89eabd611acf796df4f84e1816393d31721d50ca3a0a",
+      "package": "libxcb-render0:amd64",
+      "version": "1.14-3ubuntu3",
+      "source_package": "libxcb",
+      "source_version": "1.14-3ubuntu3"
+    },
+    {
+      "file": "libxcb-shm.so.0",
+      "sha256": "a40d0ed031c532648025ffa446533c80f5c6a6abcf57801fa63cbda8c41cc68b",
+      "package": "libxcb-shm0:amd64",
+      "version": "1.14-3ubuntu3",
+      "source_package": "libxcb",
+      "source_version": "1.14-3ubuntu3"
+    },
+    {
+      "file": "libzstd.so.1",
+      "sha256": "30f873f0624ae4b4606c581556c3171214879db421ebfa68f9c3c9641bf03638",
+      "package": "libzstd1:amd64",
+      "version": "1.4.8+dfsg-3build1",
+      "source_package": "libzstd",
+      "source_version": "1.4.8+dfsg-3build1"
+    }
+  ],
+  "dependency_source_location": "https://launchpad.net/ubuntu/+source/ (use source_package and source_version below)"
+}
