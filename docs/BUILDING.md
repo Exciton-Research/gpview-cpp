@@ -14,7 +14,7 @@ The desktop and optional dynamics programs build as separate CMake targets. The 
 | Armadillo | 15.2.1 |
 | GSL | 2.8 |
 
-CMake 3.16 or later and C++17 are required. The desktop target requests VTK 9 or later, including chemistry, rendering, chart, and Ogg Theora modules. Exact support for other dependency versions is subject to their build and runtime checks. The CI workflow targets Ubuntu 24.04 using its distribution packages.
+CMake 3.16 or later and C++17 are required. The desktop target requests VTK 9 or later, including chemistry, rendering, chart, and Ogg Theora modules. Exact support for other dependency versions is subject to their build and runtime checks.
 
 ## Desktop application
 

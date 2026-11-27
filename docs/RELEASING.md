@@ -11,7 +11,7 @@ The source is organized and the Linux builds and startup checks pass. This sourc
 - [x] Add a source map, build notes, contribution guide, and citation metadata.
 - [x] Build separate desktop and dynamics executables with discovered dependencies.
 - [x] Verify desktop startup, molecule rendering, event processing, and PNG capture on Linux.
-- [x] Add cube regression and input validation checks, plus Linux CI configuration.
+- [x] Add local cube regression and input validation checks.
 
 ## Before publication
 
