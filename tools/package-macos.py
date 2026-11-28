@@ -47,7 +47,7 @@ def validate_dependencies(app, architecture):
     versions = []
     binaries = macho_files(app)
     for binary in binaries:
-        run('lipo', '-verify_arch', architecture, binary)
+        run('lipo', binary, '-verify_arch', architecture)
         for line in output('otool', '-arch', architecture, '-L', binary).splitlines()[1:]:
             dependency = line.strip().split(' (', 1)[0]
             if dependency.startswith('/') and not dependency.startswith(('/usr/lib/', '/System/Library/')):
