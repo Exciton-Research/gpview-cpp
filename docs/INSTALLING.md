@@ -50,6 +50,17 @@ Keep the checksum file beside the download and verify it with `shasum -a256 -c F
 
 These development builds use local ad hoc code signatures; they are not Developer ID signed or notarized. Native checks passed on macOS 15.8.2 for Apple Silicon and 15.7.9 for Intel. Both builds pass six source tests and seven package checks covering the checksum, DMG mount, relocated app signature, usage/version, and molecule/cube rendering. Older macOS versions and installation on a second Mac without Homebrew have not been checked. The app records the minimum macOS version required by its bundled libraries in `Contents/Info.plist`.
 
+### If macOS says Apple could not verify GPView
+
+Gatekeeper can block these development builds because they are not Apple-notarized. Successful build and rendering checks do not replace Apple's notarization check. For a repository download whose checksum you have verified, you can choose to allow this specific app:
+
+1. Copy `GPView.app` from the DMG into Applications.
+2. Try opening that copy once, then dismiss the warning.
+3. Open **System Settings → Privacy & Security** and scroll to **Security**.
+4. Find the message about GPView, choose **Open Anyway**, and authenticate or confirm **Open** when prompted.
+
+Apple saves an exception for this app. The Open Anyway option is available for about an hour after the blocked attempt. See [Apple's opening instructions](https://support.apple.com/en-us/102445) and [app-specific security exceptions](https://support.apple.com/guide/mac-help/mh40617/mac). A Developer ID–signed and notarized build is needed to remove this verification warning for future downloads.
+
 Build and signing instructions are in [building releases](RELEASING.md#macos).
 
 ## Source builds and dynamics
