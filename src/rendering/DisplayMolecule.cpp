@@ -169,8 +169,8 @@ void DisplayMolecule::reset()
 	myrenderer->RemoveActor(mymolvdwactor);
 	myrenderer->AddActor(mylbatActor2D);
 	myrenderer->RemoveActor(mylbatActor2D);
-	myrenderer->AddActor2D(myMCActor2D);
-	myrenderer->RemoveActor2D(myMCActor2D);
+	myrenderer->AddViewProp(myMCActor2D);
+	myrenderer->RemoveViewProp(myMCActor2D);
 	mymolmapper->UseBallAndStickSettings();
 	// pdb
 	myrenderer->AddActor(mypdbribbonactor);
@@ -525,11 +525,11 @@ void DisplayMolecule::sh_atlabels(int options)
 	switch (options)
 	{
 	case 1:
-		myrenderer->AddActor2D(mylbatActor2D);
+		myrenderer->AddViewProp(mylbatActor2D);
 		break;
 	default:
-		myrenderer->AddActor2D(mylbatActor2D);
-		myrenderer->RemoveActor2D(mylbatActor2D);
+		myrenderer->AddViewProp(mylbatActor2D);
+		myrenderer->RemoveViewProp(mylbatActor2D);
 		break;
 	}
 
@@ -595,11 +595,11 @@ void DisplayMolecule::sh_MClabels(int options)
 	switch (options)
 	{
 	case 1:
-		myrenderer->AddActor2D(myMCActor2D);
+		myrenderer->AddViewProp(myMCActor2D);
 		break;
 	default:
-		myrenderer->AddActor2D(myMCActor2D);
-		myrenderer->RemoveActor2D(myMCActor2D);
+		myrenderer->AddViewProp(myMCActor2D);
+		myrenderer->RemoveViewProp(myMCActor2D);
 		break;
 	}
 	myvtkwin->Render();

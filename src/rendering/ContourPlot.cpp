@@ -157,7 +157,7 @@ void gpv_contour_plot::gpv_cp_render(int lines, double label_factor, double font
 	mycontourMapper->SetScalarRange(tmp[0], tmp[1]);
 	mycontourMapper->SetInputConnection(mycontlines->GetOutputPort());
 	mycontours->SetMapper(mycontourMapper);
-	myrender->AddActor2D(mycontours);
+	myrender->AddViewProp(mycontours);
 	// outline
 	outlinefilter->SetInputConnection(mygeometry->GetOutputPort());
 	outlineMapper->SetInputConnection(outlinefilter->GetOutputPort());
@@ -212,7 +212,7 @@ void gpv_contour_plot::gpv_cp_render(int lines, double label_factor, double font
 	myaxes->SetYOrigin(1.0);
 	myaxes->ZAxisVisibilityOff();
 	
-	myrender->AddActor2D(myaxes);
+	myrender->AddViewProp(myaxes);
 
 	myrender->ResetCamera();
 	myview->Render();
