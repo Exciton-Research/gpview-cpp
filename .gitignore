@@ -15,6 +15,11 @@
 !/dist/windows/GPView-1.2.1-windows-x86_64-preview.zip
 !/dist/windows/GPView-1.2.1-windows-x86_64-preview.build-info.json
 !/dist/windows/SHA256SUMS
+!/dist/macos/
+/dist/macos/*
+!/dist/macos/GPView-1.2.1-macos-*-unsigned.dmg
+!/dist/macos/GPView-1.2.1-macos-*-unsigned.dmg.sha256
+!/dist/macos/GPView-1.2.1-macos-*.verification.json
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
