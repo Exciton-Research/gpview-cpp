@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: macos-dmg-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   dmg:
     name: macOS ${{ matrix.arch }}
@@ -121,3 +125,15 @@ jobs:
             build-release-macos/Testing/Temporary/*.log
             build-release-macos/CMakeFiles/CMakeConfigureLog.yaml
           retention-days: 7
+      - name: Report build failure details
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path(os.environ['RUNNER_TEMP']) / 'gpview-macos-build.log'
+          if path.exists():
+              message = '\n'.join(path.read_text(errors='replace').splitlines()[-100:])
+              message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print('::error title=macOS build failure::' + message)
+          PY
