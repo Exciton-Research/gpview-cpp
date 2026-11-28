@@ -116,7 +116,14 @@ def main():
                '-DGPVIEW_BUNDLE_DEPENDENCIES=ON', f'-DGPVIEW_MACOS_ICON={icon}',
                f'-DCMAKE_OSX_ARCHITECTURES={args.arch}']
     if shutil.which('brew'):
-        command.append('-DCMAKE_PREFIX_PATH=' + output('brew', '--prefix'))
+        brew_prefix = Path(output('brew', '--prefix'))
+        command.append('-DCMAKE_PREFIX_PATH=' + str(brew_prefix))
+        # OpenBLAS/Armadillo also need GCC's Fortran runtime libraries. These
+        # live below lib/gcc/<version>, outside Homebrew's top-level lib path.
+        gcc_prefix = brew_prefix / 'opt/gcc'
+        runtime_dirs = sorted({str(path.parent) for path in gcc_prefix.rglob('*.dylib')})
+        if runtime_dirs:
+            command.append('-DGPVIEW_BUNDLE_SEARCH_DIRS=' + ';'.join(runtime_dirs))
     run(*command)
     run('cmake', '--build', build, '--parallel', args.jobs)
     run('ctest', '--test-dir', build, '--output-on-failure')
@@ -148,7 +155,7 @@ def main():
             command += ['--timestamp', '--options', 'runtime']
         run(*command, app)
         run('codesign', '--verify', '--deep', '--strict', '--verbose=2', app)
-        run(app / 'Contents/MacOS/GPView', '--smoke-test', stage / 'render-check.png')
+        run(app / 'Contents/MacOS/GPView', '--smoke-test', stage / 'render-check.png', timeout=120)
         (stage / 'render-check.png').unlink()
         (stage / 'Applications').symlink_to('/Applications')
         suffix = '-unsigned' if args.unsigned else ''
