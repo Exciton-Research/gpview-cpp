@@ -1,6 +1,6 @@
 # Building GPView
 
-The desktop and optional dynamics programs build as separate CMake targets. The Linux build, automated checks, and desktop startup with software rendering have been verified. Windows and macOS have not been verified in this restoration. For ready-to-run Linux packages, see [installation](INSTALLING.md).
+The desktop and optional dynamics programs build as separate CMake targets. Linux builds, automated checks, and desktop startup with software rendering have been verified. Native Apple Silicon and Intel macOS builds pass source and packaged-app checks, including rendering. Windows cross builds pass Wine checks; native Windows verification remains pending. See [installation](INSTALLING.md) for compiled packages.
 
 ## Verified Linux toolchain
 
@@ -89,7 +89,7 @@ xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./build/src/gpview --smoke-test /tmp/gpv
 
 The build restoration includes the VTK 9 module migration, replacement of removed rendering APIs, Linux GUI enablement, and explicit target dependencies. The checks do not cover every scientific input format, GUI action, trajectory workflow, or movie format. Movie checks cover PNG/JPEG frame encoding to Ogg Theora and rejection of empty frame lists. Existing numerical compiler warnings are retained rather than changing calculation behavior.
 
-## Native macOS source build (not yet verified)
+## Native macOS source build
 
 Install Xcode Command Line Tools and native Homebrew dependencies on the target architecture:
 

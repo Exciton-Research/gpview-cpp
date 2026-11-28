@@ -39,7 +39,7 @@ It checks checksums, launch after relocation into a path containing spaces, XYZ 
 
 ## macOS
 
-**Status: packaging prepared; native compilation and runtime verification are pending.** Linux cannot produce a tested native Mac application. Use a Mac of the intended architecture and a graphical login session. Install the [build dependencies](BUILDING.md#native-macos-source-build-not-yet-verified), then make a local development DMG:
+**Status: unsigned Apple Silicon and Intel development DMGs are built and verified on native macOS runners. Developer ID signing and notarization remain pending.** Both architectures pass six source tests and seven package checks, including mounted-DMG relocation and molecule/cube rendering. The verified DMGs, checksums, and reports are saved under `dist/macos/` on `main`. Use a Mac of the intended architecture and a graphical login session for local builds. Install the [build dependencies](BUILDING.md#native-macos-source-build), then make a development DMG:
 
 ```sh
 python3 tools/package-macos.py --unsigned --arch arm64
@@ -63,6 +63,8 @@ Before publishing either architecture, test the copied app on a second Mac witho
 ## Publishing
 
 The verified Linux 1.2.1 AppImage, portable archive, build manifest, and checksums are committed under `dist/`. The Windows x86-64 preview and its manifest/checksums are committed under `dist/windows/`; see [Windows packaging](WINDOWS.md) for its Wine verification and native Windows status. The ignore rules explicitly select these release files; other packaging output remains ignored. When committing a new binary version, update those entries and the download links together. Preserve the source revision recorded in each build manifest so the executable remains traceable to the code used to build it.
+
+After a successful native macOS workflow on `main`, the package-saving workflow verifies both DMG checksums and their source revisions, then commits the development DMGs and verification reports directly to `main` under `dist/macos/`. The checksums beside each DMG are suitable for `shasum -a256 -c`. These artifacts remain explicitly unsigned development downloads until the separate Developer ID signing and notarization requirements are met.
 
 GitHub release assets can also provide these downloads. Include the verified runtime platforms and remaining limitations in release notes. Tag the exact source revision used by the packages; preserve the existing release tags.
 

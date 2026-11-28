@@ -8,7 +8,7 @@ Download the compiled Linux [AppImage](https://github.com/Exciton-Research/gpvie
 
 The compiled Windows x86-64 [preview ZIP](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/windows/GPView-1.2.1-windows-x86_64-preview.zip) includes its runtime DLLs. Five source tests and thirteen downloaded-package checks pass under Wine; native Windows verification remains pending. See [Windows build and packaging](docs/WINDOWS.md).
 
-Native macOS `.app` and `.dmg` packaging is prepared but has not been compiled or verified on a Mac. No Mac binary is available yet. The optional Linux dynamics program remains a separate source-build target.
+Unsigned macOS development DMGs are available for [Apple Silicon](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/macos/GPView-1.2.1-macos-arm64-unsigned.dmg) and [Intel](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/macos/GPView-1.2.1-macos-x86_64-unsigned.dmg). Both pass six source tests and seven installed-package checks on native macOS runners, including molecule/cube rendering after relocation. They are not Developer ID signed or notarized. See [macOS installation](docs/INSTALLING.md#macos-development-builds) for checksums and verification reports. The optional Linux dynamics program remains a separate source-build target.
 
 ## Capabilities
 

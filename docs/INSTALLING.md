@@ -37,9 +37,20 @@ Download the [Windows ZIP](https://github.com/Exciton-Research/gpview-cpp/raw/re
 
 This is a preview checked under Wine on Linux. Native Windows verification remains pending. Five source tests and thirteen ZIP/package checks pass, including launch with a clean dependency search path, molecule/cube rendering, screenshots, input errors, and checksums. See [Windows verification](WINDOWS.md) for the native check procedure.
 
-## macOS
+## macOS development builds
 
-A compiled Mac release is not available from this Linux build environment. Native app and DMG packaging instructions are in [building releases](RELEASING.md#macos). Once a signed and notarized DMG has been built and tested on a Mac, users can open it and drag `GPView.app` into Applications. Do not advertise a macOS version as supported until that native verification is complete.
+Download the DMG for your Mac:
+
+| Architecture | DMG | SHA-256 | Native verification |
+| --- | --- | --- | --- |
+| Apple Silicon (`arm64`) | [Download](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/macos/GPView-1.2.1-macos-arm64-unsigned.dmg) | [Checksum](../dist/macos/GPView-1.2.1-macos-arm64-unsigned.dmg.sha256) | [Report](../dist/macos/GPView-1.2.1-macos-arm64.verification.json) |
+| Intel (`x86_64`) | [Download](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/macos/GPView-1.2.1-macos-x86_64-unsigned.dmg) | [Checksum](../dist/macos/GPView-1.2.1-macos-x86_64-unsigned.dmg.sha256) | [Report](../dist/macos/GPView-1.2.1-macos-x86_64.verification.json) |
+
+Keep the checksum file beside the download and verify it with `shasum -a256 -c FILE.dmg.sha256`, using the downloaded checksum filename. Open the DMG and copy `GPView.app` into Applications. Runtime libraries are bundled with the app.
+
+These development builds use local ad hoc code signatures; they are not Developer ID signed or notarized. Native checks passed on macOS 15.8.2 for Apple Silicon and 15.7.9 for Intel. Both builds pass six source tests and seven package checks covering the checksum, DMG mount, relocated app signature, usage/version, and molecule/cube rendering. Older macOS versions and installation on a second Mac without Homebrew have not been checked. The app records the minimum macOS version required by its bundled libraries in `Contents/Info.plist`.
+
+Build and signing instructions are in [building releases](RELEASING.md#macos).
 
 ## Source builds and dynamics
 
