@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "architecture": "x86_64",
+  "macos_version": "15.7.9",
+  "commit": "0d4eaef856c84815d0fe74bcff5e7506489dcaad",
+  "dirty_source": false,
+  "developer_id_signed": false,
+  "checks": [
+    "dmg-checksum",
+    "dmg-mount",
+    "relocated-app-signature",
+    "version",
+    "help",
+    "water-render",
+    "cube-render"
+  ]
+}
