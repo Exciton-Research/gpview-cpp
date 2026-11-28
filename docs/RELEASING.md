@@ -1,6 +1,6 @@
 # Building GPView releases
 
-Linux and Windows release packaging runs locally. The macOS development workflow builds unsigned Apple Silicon and Intel DMGs on native GitHub-hosted runners when relevant changes reach `main`; it can also be started manually. It runs CTest and verifies the mounted DMG, relocated app, and molecule/cube rendering before uploading development artifacts. Keep numerical implementations unchanged when adjusting packaging or desktop integration.
+Release packaging runs locally on native build hosts. This repository does not use `.github/workflows/` or bot-authored publication commits. Commit and push authorized release changes directly to `main` using the existing Git identity. Keep numerical implementations unchanged when adjusting packaging or desktop integration. The existing macOS development downloads were built and checked on native hosted Mac runners; their binaries, checksums, and verification reports remain available under `dist/macos/`.
 
 ## Linux
 
@@ -64,7 +64,7 @@ Before publishing either architecture, test the copied app on a second Mac witho
 
 The verified Linux 1.2.1 AppImage, portable archive, build manifest, and checksums are committed under `dist/`. The Windows x86-64 preview and its manifest/checksums are committed under `dist/windows/`; see [Windows packaging](WINDOWS.md) for its Wine verification and native Windows status. The ignore rules explicitly select these release files; other packaging output remains ignored. When committing a new binary version, update those entries and the download links together. Preserve the source revision recorded in each build manifest so the executable remains traceable to the code used to build it.
 
-After a successful native macOS workflow on `main`, the package-saving workflow verifies both DMG checksums and their source revisions, then commits the development DMGs and verification reports directly to `main` under `dist/macos/`. The checksums beside each DMG are suitable for `shasum -a256 -c`. These artifacts remain explicitly unsigned development downloads until the separate Developer ID signing and notarization requirements are met.
+For macOS updates, build on a native Mac, check the DMG checksum and recorded source revision, verify the installed app, and commit the selected downloads and verification evidence directly to `main` under `dist/macos/`. The checksums beside each existing DMG are suitable for `shasum -a256 -c`. These artifacts remain explicitly unsigned development downloads until the separate Developer ID signing and notarization requirements are met.
 
 GitHub release assets can also provide these downloads. Include the verified runtime platforms and remaining limitations in release notes. Tag the exact source revision used by the packages; preserve the existing release tags.
 
