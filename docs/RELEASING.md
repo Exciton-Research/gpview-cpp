@@ -1,6 +1,6 @@
 # Building GPView releases
 
-Release packaging runs locally. The source repository does not contain a GitHub Actions workflow. Keep numerical implementations unchanged when adjusting packaging or desktop integration.
+Linux and Windows release packaging runs locally. The macOS development workflow builds unsigned Apple Silicon and Intel DMGs on native GitHub-hosted runners when relevant changes reach `main`; it can also be started manually. It runs CTest and verifies the mounted DMG, relocated app, and molecule/cube rendering before uploading development artifacts. Keep numerical implementations unchanged when adjusting packaging or desktop integration.
 
 ## Linux
 

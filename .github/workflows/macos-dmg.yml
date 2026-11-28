@@ -2,7 +2,15 @@ name: Build macOS development DMGs
 
 on:
   push:
-    branches: [codex/macos-dmg]
+    branches: [main]
+    paths:
+      - .github/workflows/macos-dmg.yml
+      - CMakeLists.txt
+      - src/**
+      - tests/**
+      - tools/package-macos.py
+      - packaging/macos/**
+      - packaging/icons/**
   workflow_dispatch:
 
 permissions:
