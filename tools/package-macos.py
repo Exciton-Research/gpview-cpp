@@ -145,7 +145,11 @@ def main():
         identity = args.identity or '-'
         nested_bundles = [path for path in app.rglob('*') if path.is_dir() and
                           not path.is_symlink() and path.suffix in ('.framework', '.app', '.xpc', '.bundle')]
-        for binary in sorted(binaries + nested_bundles, key=lambda path: len(path.parts), reverse=True):
+        # codesign treats the main executable as its enclosing app. Sign the
+        # dependencies first, then sign the complete app (including its main).
+        main_executable = app / 'Contents/MacOS/GPView'
+        nested_code = [binary for binary in binaries if binary != main_executable]
+        for binary in sorted(nested_code + nested_bundles, key=lambda path: len(path.parts), reverse=True):
             command = ['codesign', '--force', '--sign', identity]
             if args.identity:
                 command += ['--timestamp', '--options', 'runtime']
