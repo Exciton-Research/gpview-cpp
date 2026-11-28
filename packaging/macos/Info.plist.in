@@ -1,22 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-  <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleExecutable</key><string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
-  <key>CFBundleIdentifier</key><string>org.excitonresearch.gpview</string>
-  <key>CFBundleName</key><string>GPView</string>
-  <key>CFBundleDisplayName</key><string>GPView</string>
-  <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
-  <key>CFBundleVersion</key><string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
-  <key>CFBundleIconFile</key><string>${MACOSX_BUNDLE_ICON_FILE}</string>
-  <key>NSHighResolutionCapable</key><true/>
-  <key>CFBundleDocumentTypes</key><array><dict>
-    <key>CFBundleTypeName</key><string>Molecular structure or wave function</string>
-    <key>CFBundleTypeRole</key><string>Viewer</string>
-    <key>CFBundleTypeExtensions</key><array>
-      <string>xyz</string><string>pdb</string><string>gjf</string><string>com</string>
-      <string>cube</string><string>cub</string><string>fchk</string><string>fch</string><string>wfx</string>
-    </array>
-  </dict></array>
-</dict></plist>
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.excitonresearch.gpview</string>
+	<key>CFBundleName</key>
+	<string>GPView</string>
+	<key>CFBundleDisplayName</key>
+	<string>GPView</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
+	<key>CFBundleVersion</key>
+	<string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
+	<key>CFBundleIconFile</key>
+	<string>${MACOSX_BUNDLE_ICON_FILE}</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Molecular structure or wave function</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>xyz</string>
+				<string>pdb</string>
+				<string>gjf</string>
+				<string>com</string>
+				<string>cube</string>
+				<string>cub</string>
+				<string>fchk</string>
+				<string>fch</string>
+				<string>wfx</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

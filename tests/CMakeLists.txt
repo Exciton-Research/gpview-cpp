@@ -1,4 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
+add_test(NAME macos_bundle_metadata
+  COMMAND "${CMAKE_COMMAND}"
+    "-DGPVIEW_SOURCE_DIR=${PROJECT_SOURCE_DIR}"
+    "-DGPVIEW_TEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/macos-metadata"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/macos_bundle_metadata.cmake")
+
 add_executable(linear_algebra_regression linear_algebra_regression.cpp)
 target_link_libraries(linear_algebra_regression PRIVATE gpview_numerical_dependencies)
 add_test(NAME linear_algebra_regression COMMAND linear_algebra_regression)

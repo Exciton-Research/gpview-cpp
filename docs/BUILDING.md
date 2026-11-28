@@ -73,7 +73,7 @@ Executables install under `bin/`, and dynamics tables under `share/gpview/dynami
 
 ## Verification
 
-The combined build registers eight CTest checks: BLAS/LAPACK dependency regression, scalar cube regression, desktop usage and version, PNG/JPEG movie export, workflow parameter validation, dynamics usage, and invalid dynamics invocation. The cube check exercises scaling, squaring, addition, subtraction, geometry, and grid orientation using fixed synthetic values. The numerical calculation implementations are preserved.
+The combined build registers nine CTest checks: macOS bundle metadata parsing, BLAS/LAPACK dependency regression, scalar cube regression, desktop usage and version, PNG/JPEG movie export, workflow parameter validation, dynamics usage, and invalid dynamics invocation. The metadata check uses CMake's bundle parser on the generated app plist and runs on every build platform. The cube check exercises scaling, squaring, addition, subtraction, geometry, and grid orientation using fixed synthetic values. The numerical calculation implementations are preserved.
 
 The desktop smoke command initializes the controls, renders a synthetic water molecule, pumps both event queues, optionally writes a PNG, and exits:
 
