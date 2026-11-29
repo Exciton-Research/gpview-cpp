@@ -2,6 +2,10 @@
 
 GPView is a C++ program for wave function analysis and visualization, developed by Tian Shi and Ping Wang. The desktop application uses FLTK for its controls and VTK for molecular structures, cube isosurfaces, charts, and matrix plots.
 
+![GPView C++ Linux desktop showing the FLTK molecule controls beside the VTK water molecule view](docs/ui/desktop.png)
+
+The C++ desktop uses separate control and rendering windows, shown side by side here. See the [illustrated user guide](docs/USER_GUIDE.md) for molecule and cube workflows. Screenshots show the running Linux 1.2.1 release; click an image to view it at full size.
+
 Linux x86-64 packaging produces a portable AppImage and an extractable archive with VTK, FLTK, and numerical runtime libraries included. The packages have been checked in clean Ubuntu 22.04 and 24.04 environments without those libraries installed. They require glibc 2.35 or newer, an X11 or XWayland desktop, and OpenGL 3.2 or newer drivers. See [installation](docs/INSTALLING.md) and [building releases](docs/RELEASING.md).
 
 Download the compiled Linux [AppImage](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/GPView-1.2.1-linux-x86_64.AppImage) or [portable archive](https://github.com/Exciton-Research/gpview-cpp/raw/refs/heads/main/dist/GPView-1.2.1-linux-x86_64.tar.gz). The matching [checksums](dist/SHA256SUMS) and [build manifest](dist/GPView-1.2.1-linux-x86_64.build-info.json) are committed alongside them.
@@ -13,6 +17,10 @@ Unsigned macOS development DMGs are available for [Apple Silicon](https://github
 ## Capabilities
 
 The application includes molecular file readers, trajectory viewing, cube arithmetic and visualization, density matrix analysis, natural and transition orbital calculations, bond orders, and image or movie export. The original numerical formulas, constants, and algorithms are preserved. Linux dynamics workflows are kept separately under `src/dynamics/`.
+
+![GPView C++ cube tab beside the VTK view of signed synthetic isosurfaces and grid bounds](docs/ui/cube.png)
+
+The bundled `synthetic-orbital.cube` demonstrates signed surfaces and grid bounds. It is an artificial display example, not an electronic-structure calculation. Both screenshots use the inputs in [`examples/`](examples/README.md).
 
 ## Repository layout
 
